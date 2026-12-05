@@ -1,0 +1,344 @@
+{
+  "Admin/Admin.Master.cs": {
+    "mtime": 1795673961.7337031,
+    "seen": 1796458434.996053,
+    "ast_hash": "5e90465a2e9b3814566983ce84227780",
+    "semantic_hash": ""
+  },
+  "Admin/Categories.aspx.cs": {
+    "mtime": 1795673961.7557485,
+    "seen": 1796458434.9960604,
+    "ast_hash": "523f2824ebca85e818a9566aa944e912",
+    "semantic_hash": ""
+  },
+  "Admin/Default.aspx.cs": {
+    "mtime": 1795673961.77389,
+    "seen": 1796458434.9960637,
+    "ast_hash": "e5530b1d1556deff8e53fe3eb8382422",
+    "semantic_hash": ""
+  },
+  "Admin/Orders.aspx.cs": {
+    "mtime": 1795673961.7923057,
+    "seen": 1796458434.9960656,
+    "ast_hash": "03e5d20971788c6d5f620f1314c9b98a",
+    "semantic_hash": ""
+  },
+  "Admin/ProductVariants.aspx.cs": {
+    "mtime": 1795673961.8188915,
+    "seen": 1796458434.9960673,
+    "ast_hash": "80ad8cfa649bf0d2507509068f2f2fe2",
+    "semantic_hash": ""
+  },
+  "Admin/Products.aspx.cs": {
+    "mtime": 1795673961.8026965,
+    "seen": 1796458434.996069,
+    "ast_hash": "cebf8d54061189f18a302c83d42c60c4",
+    "semantic_hash": ""
+  },
+  "Assets/css/custom.css": {
+    "mtime": 1795673961.8188915,
+    "seen": 1796458434.9960704,
+    "ast_hash": "fdbad08b978f78e12f351d0d25477bc5",
+    "semantic_hash": ""
+  },
+  "Assets/js/main.js": {
+    "mtime": 1795673961.8296232,
+    "seen": 1796458434.9960716,
+    "ast_hash": "fbe4f6fd8a8d9e6e2b2b2663fdb3a840",
+    "semantic_hash": ""
+  },
+  "Cart.aspx.cs": {
+    "mtime": 1795673961.616001,
+    "seen": 1796458434.9960732,
+    "ast_hash": "7c940b9babb6d2c211027f9b14241a7b",
+    "semantic_hash": ""
+  },
+  "Checkout.aspx.cs": {
+    "mtime": 1795673961.6240447,
+    "seen": 1796458434.9960744,
+    "ast_hash": "390d2be3bae5a23ca7d399be7091d9f2",
+    "semantic_hash": ""
+  },
+  "Default.aspx.cs": {
+    "mtime": 1795673961.631729,
+    "seen": 1796458434.9960759,
+    "ast_hash": "48a65c7805d7e32c07960ad465e1269d",
+    "semantic_hash": ""
+  },
+  "Global.asax.cs": {
+    "mtime": 1795673961.6412115,
+    "seen": 1796458434.9960773,
+    "ast_hash": "40ecc39109ea51b2433de24c91902ad2",
+    "semantic_hash": ""
+  },
+  "Login.aspx.cs": {
+    "mtime": 1795673961.6498673,
+    "seen": 1796458434.9960785,
+    "ast_hash": "612fcd0e6576ab7ef1a40083d073d276",
+    "semantic_hash": ""
+  },
+  "Models/CartItem.cs": {
+    "mtime": 1795673961.8659565,
+    "seen": 1796458434.9960804,
+    "ast_hash": "d8a4d996eea296e428a789bce88466ab",
+    "semantic_hash": ""
+  },
+  "Models/Category.cs": {
+    "mtime": 1795673961.8741996,
+    "seen": 1796458434.9960816,
+    "ast_hash": "3d4ce9a9d1bb474ad65301b84523f862",
+    "semantic_hash": ""
+  },
+  "Models/Order.cs": {
+    "mtime": 1795673961.8812804,
+    "seen": 1796458434.9960833,
+    "ast_hash": "a8a1c6f9c5d9fe168f4e4bd139ce34b0",
+    "semantic_hash": ""
+  },
+  "Models/OrderDetail.cs": {
+    "mtime": 1795673961.8884163,
+    "seen": 1796458434.9960847,
+    "ast_hash": "0ce54f0986e0f39a6069956f3e590e86",
+    "semantic_hash": ""
+  },
+  "Models/Product.cs": {
+    "mtime": 1795673961.8943565,
+    "seen": 1796458434.9960861,
+    "ast_hash": "d7aae57c1b68d4c8fac30751b77f5d15",
+    "semantic_hash": ""
+  },
+  "Models/ProductImage.cs": {
+    "mtime": 1795673961.89843,
+    "seen": 1796458434.9960873,
+    "ast_hash": "0d337574eadc15978964da33b03ec240",
+    "semantic_hash": ""
+  },
+  "Models/ProductVariant.cs": {
+    "mtime": 1795673961.9068856,
+    "seen": 1796458434.9960885,
+    "ast_hash": "155f526498cb9dc8bd6f59c4b9357333",
+    "semantic_hash": ""
+  },
+  "Models/ShopDbContext.cs": {
+    "mtime": 1795673961.9128864,
+    "seen": 1796458434.9960902,
+    "ast_hash": "7cf7af3457d9aa79a6a1407348cffc00",
+    "semantic_hash": ""
+  },
+  "Models/ShopDbInitializer.cs": {
+    "mtime": 1795673961.917249,
+    "seen": 1796458434.9960914,
+    "ast_hash": "ede1c1db2356d76bae8bc877fe9f41cb",
+    "semantic_hash": ""
+  },
+  "Models/User.cs": {
+    "mtime": 1795673961.9223244,
+    "seen": 1796458434.9960938,
+    "ast_hash": "0575505c160965499d0fda3cbd7c1c0c",
+    "semantic_hash": ""
+  },
+  "MyOrders.aspx.cs": {
+    "mtime": 1795673961.6581094,
+    "seen": 1796458434.996095,
+    "ast_hash": "0c01db6ab2bb7fdef9659ad476eb8db1",
+    "semantic_hash": ""
+  },
+  "NovaShop.csproj": {
+    "mtime": 1795749153.3693163,
+    "seen": 1796458434.9960966,
+    "ast_hash": "faf322b47c091f7cdb43df4fb96c6b49",
+    "semantic_hash": ""
+  },
+  "NovaShop.sln": {
+    "mtime": 1795749152.0237017,
+    "seen": 1796458434.9960978,
+    "ast_hash": "2b7518083403dbfb84532181cfc3fedb",
+    "semantic_hash": ""
+  },
+  "ProductDetail.aspx.cs": {
+    "mtime": 1795673961.6663897,
+    "seen": 1796458434.9960992,
+    "ast_hash": "6874d8c02c044b073b34f5f13a5c038c",
+    "semantic_hash": ""
+  },
+  "Products.aspx.cs": {
+    "mtime": 1795673961.6770644,
+    "seen": 1796458434.9961007,
+    "ast_hash": "7ac1d4ff9a2a6ec58d133d60068c83f7",
+    "semantic_hash": ""
+  },
+  "Register.aspx.cs": {
+    "mtime": 1795673961.6878333,
+    "seen": 1796458434.996102,
+    "ast_hash": "77fc9f135076339380d5852908ca84c8",
+    "semantic_hash": ""
+  },
+  "Services/AuthService.cs": {
+    "mtime": 1795673961.9615314,
+    "seen": 1796458434.9961035,
+    "ast_hash": "025d09f0e3173c76b701ea51ea3af19f",
+    "semantic_hash": ""
+  },
+  "Services/CartService.cs": {
+    "mtime": 1795673961.9666152,
+    "seen": 1796458434.996105,
+    "ast_hash": "2684bc4bc7a19180ac2e0c4af7e7dd0c",
+    "semantic_hash": ""
+  },
+  "Services/CatalogService.cs": {
+    "mtime": 1795673961.9748075,
+    "seen": 1796458434.9961069,
+    "ast_hash": "2e2ddd42d4e8bf2f444fe8d1fdcb80fa",
+    "semantic_hash": ""
+  },
+  "Services/OrderService.cs": {
+    "mtime": 1795673961.991531,
+    "seen": 1796458434.9961116,
+    "ast_hash": "c275a17b610afef85750fb55fa5574fa",
+    "semantic_hash": ""
+  },
+  "Site.Master.cs": {
+    "mtime": 1795673961.6952078,
+    "seen": 1796458434.996113,
+    "ast_hash": "adca2a520c52632b613f5738d21d1af8",
+    "semantic_hash": ""
+  },
+  "skills-lock.json": {
+    "mtime": 1795749251.7844179,
+    "seen": 1796458434.9961145,
+    "ast_hash": "25940b8137e6d3ad1557eef0d8f1fb8a",
+    "semantic_hash": ""
+  },
+  ".agents/skills/aspnet-webforms-ef6-tailwind/SKILL.md": {
+    "mtime": 1795749251.658808,
+    "seen": 1796458434.9961157,
+    "ast_hash": "b3cbc46b0467b05f3eb47d75c03dd599",
+    "semantic_hash": ""
+  },
+  ".agents/skills/frontend-design/LICENSE.txt": {
+    "mtime": 1795610895.1654966,
+    "seen": 1796458434.9961169,
+    "ast_hash": "29256199be2a609aac596980ffc11996",
+    "semantic_hash": ""
+  },
+  ".agents/skills/frontend-design/SKILL.md": {
+    "mtime": 1795610895.1665156,
+    "seen": 1796458434.9961185,
+    "ast_hash": "9dab6b03d40b3a94a97a70bc65cf00f5",
+    "semantic_hash": ""
+  },
+  ".agents/skills/web-design-guidelines/SKILL.md": {
+    "mtime": 1795610888.1725729,
+    "seen": 1796458434.9961197,
+    "ast_hash": "97e77c9a93d72ce3d00d7a00bf2e6ac8",
+    "semantic_hash": ""
+  },
+  ".agents/skills/web-design-guidelines/references/command.md": {
+    "mtime": 1795610888.1706161,
+    "seen": 1796458434.9961212,
+    "ast_hash": "6803535fcbd005f920ab40b8389faa36",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1796458909.9365008,
+    "seen": 1796458934.5058932,
+    "ast_hash": "137da8901ad2e538d9b33088f0f418ef",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1795749550.5499177,
+    "seen": 1796458434.9961238,
+    "ast_hash": "242c1613737234628ac2f6466c10d02e",
+    "semantic_hash": ""
+  },
+  "docs/01_TONG_QUAN_DU_AN.md": {
+    "mtime": 1795673961.8482807,
+    "seen": 1796458434.9961252,
+    "ast_hash": "12ad4b637c97c423ad6bf94aa2081af0",
+    "semantic_hash": ""
+  },
+  "docs/02_CAC_GIAI_DOAN_DU_AN.md": {
+    "mtime": 1795673961.8556693,
+    "seen": 1796458434.9961271,
+    "ast_hash": "1869ed2fd5c1865f8f2fbc73599463f4",
+    "semantic_hash": ""
+  },
+  "docs/03_PHAN_CONG_VA_QUY_TAC_GIT.md": {
+    "mtime": 1795749550.62336,
+    "seen": 1796458434.9961288,
+    "ast_hash": "a2ed87466de7155d008bdc3fce622dd9",
+    "semantic_hash": ""
+  },
+  "docs/04_HIEN_TRANG_DU_AN.md": {
+    "mtime": 1795748986.2656565,
+    "seen": 1796458434.99613,
+    "ast_hash": "a057513d9e81520cae5963b05b61c94a",
+    "semantic_hash": ""
+  },
+  ".codex/hooks.json": {
+    "mtime": 1796458909.9379108,
+    "seen": 1796458934.4973354,
+    "ast_hash": "5ebef3dd159986e465ab65e4014107ec",
+    "semantic_hash": ""
+  },
+  "tracker/css/base.css": {
+    "mtime": 1796458486.8413556,
+    "seen": 1796458934.5048873,
+    "ast_hash": "52817be3a376c1d9a8a08744a92b59a9",
+    "semantic_hash": ""
+  },
+  "tracker/css/components.css": {
+    "mtime": 1796458487.1636934,
+    "seen": 1796458934.5048907,
+    "ast_hash": "cd85ed8bcb0e6cb0d4663ff842656147",
+    "semantic_hash": ""
+  },
+  "tracker/js/app.js": {
+    "mtime": 1796458511.4288678,
+    "seen": 1796458934.5048923,
+    "ast_hash": "ff59b37e90f29623c70c95b90e5728b3",
+    "semantic_hash": ""
+  },
+  "tracker/js/data.js": {
+    "mtime": 1796458487.553255,
+    "seen": 1796458934.5048943,
+    "ast_hash": "0faf97990c9b25cc04e793c193ad3da4",
+    "semantic_hash": ""
+  },
+  "tracker/js/store.js": {
+    "mtime": 1796458487.8495853,
+    "seen": 1796458934.5048962,
+    "ast_hash": "1aca0c37dabf8672c1a1f65f16c730ac",
+    "semantic_hash": ""
+  },
+  "tracker/js/views/graph.js": {
+    "mtime": 1796458511.1383996,
+    "seen": 1796458934.504898,
+    "ast_hash": "3df295d673010021e0785139fa9312b0",
+    "semantic_hash": ""
+  },
+  "tracker/js/views/overview.js": {
+    "mtime": 1796458510.240314,
+    "seen": 1796458934.5048995,
+    "ast_hash": "6a2fc2e744872c958568558d2b16063e",
+    "semantic_hash": ""
+  },
+  "tracker/js/views/team.js": {
+    "mtime": 1796458510.8235471,
+    "seen": 1796458934.5049014,
+    "ast_hash": "964df6578ccc6f95b2cf8d8aea7e0947",
+    "semantic_hash": ""
+  },
+  "tracker/js/views/todo.js": {
+    "mtime": 1796458510.5361545,
+    "seen": 1796458934.5049033,
+    "ast_hash": "1e0a999682f8f1ff9081aea7d2b55556",
+    "semantic_hash": ""
+  },
+  "index.html": {
+    "mtime": 1796458486.5163043,
+    "seen": 1796458934.5067675,
+    "ast_hash": "c6eddd6c9e016c8ed7626f6f7d2ef916",
+    "semantic_hash": ""
+  }
+}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOVA.VN — Tracker</title>
+  <link rel="stylesheet" href="tracker/css/base.css" />
+  <link rel="stylesheet" href="tracker/css/components.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Điều hướng">
+      <div class="brand">
+        <span class="brand-name">NOVA.VN</span>
+        <span class="brand-pct" id="sidebar-pct">0%</span>
+      </div>
+
+      <nav class="nav" id="sidebar-nav">
+        <button class="nav-item active" data-tab="overview">
+          <span class="nav-dot"></span>
+          <span>Tổng quan</span>
+        </button>
+        <button class="nav-item" data-tab="todo">
+          <span class="nav-dot"></span>
+          <span>Todo</span>
+          <span class="nav-badge" id="todo-badge">0</span>
+        </button>
+        <button class="nav-item" data-tab="team">
+          <span class="nav-dot"></span>
+          <span>Nhóm</span>
+        </button>
+        <button class="nav-item" data-tab="graph">
+          <span class="nav-dot"></span>
+          <span>Graphify</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="mini-bar"><div class="mini-bar-fill" id="sidebar-bar"></div></div>
+        <span class="mini-meta" id="sidebar-meta">0/0 xong</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <h1 class="page-title" id="page-title">Tổng quan</h1>
+        <div class="topbar-actions" id="topbar-actions"></div>
+      </header>
+      <section class="content" id="view-root"></section>
+    </main>
+  </div>
+
+  <script src="tracker/js/data.js"></script>
+  <script src="tracker/js/store.js"></script>
+  <script src="tracker/js/views/overview.js"></script>
+  <script src="tracker/js/views/todo.js"></script>
+  <script src="tracker/js/views/team.js"></script>
+  <script src="tracker/js/views/graph.js"></script>
+  <script src="tracker/js/app.js"></script>
+</body>
+</html>
