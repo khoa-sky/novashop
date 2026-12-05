@@ -33,6 +33,7 @@ packages/
 # Graphify local rebuild cache
 graphify-out/cache/
 graphify-out/.graphify_*
+graphify-out/manifest.json
 
 # Local SQL Server Database files
 App_Data/*.mdf
