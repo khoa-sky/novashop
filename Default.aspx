@@ -1,106 +1,141 @@
-<%@ Page Title="Trang chủ" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="NovaShop.Default" %>
+﻿<%@ Page Title="Trang chủ" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="NovaShop.Default" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
 
     <!-- HERO EDITORIAL -->
-    <section class="border-b border-neutral-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-            <div>
-                <p class="text-xs uppercase tracking-wider font-medium text-neutral-500">Bộ sưu tập mới 2026</p>
-                <h1 class="font-serif text-4xl lg:text-6xl leading-tight mt-4 text-neutral-900">
+    <section class="border-b border-neutral-200 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div class="lg:col-span-6">
+                <p class="text-xs uppercase tracking-[0.2em] font-medium text-neutral-500">
+                    BẢO HÀNH 365 NGÀY · MIỄN PHÍ SHIP
+                </p>
+                <h1 class="font-serif nova-heading-balance text-3xl sm:text-4xl lg:text-5xl leading-[1.15] tracking-wide mt-4 text-neutral-900">
                     TƯỞNG ĐỒ NAM CHÍNH, NỮ MẶC CỰC DÍNH
                 </h1>
-                <p class="mt-6 text-sm lg:text-base text-neutral-600 leading-relaxed max-w-md">
-                    Áo quần cơ bản may form chuẩn người Việt — chất liệu thoáng, độ bền cao,
-                    phối được từ văn phòng đến cuối tuần.
+                <p class="mt-5 italic text-sm md:text-base text-neutral-600 leading-relaxed max-w-xl">
+                    Phom dáng tối giản chuẩn vóc dáng người Việt — chất liệu thoáng mát, bền màu,
+                    dễ phối từ văn phòng thường ngày đến những chuyến đi cuối tuần.
                 </p>
-                <div class="mt-8 flex flex-wrap gap-4">
+                <div class="mt-8 flex flex-wrap gap-3.5">
                     <a href="<%: ResolveUrl("~/Products.aspx") %>"
-                        class="bg-neutral-900 text-white hover:bg-neutral-700 px-6 py-3 text-xs font-semibold uppercase tracking-widest transition">
+                        class="nova-focus bg-neutral-900 text-white hover:bg-neutral-800 px-6 py-3 text-xs font-semibold uppercase tracking-widest transition-colors duration-200">
                         Mua ngay
                     </a>
                     <a href="<%: ResolveUrl("~/Products.aspx?sale=1") %>"
-                        class="border border-neutral-900 text-neutral-900 hover:bg-neutral-100 px-6 py-3 text-xs font-semibold uppercase tracking-widest transition">
+                        class="nova-focus border border-neutral-900 text-neutral-900 hover:bg-neutral-900 hover:text-white px-6 py-3 text-xs font-semibold uppercase tracking-widest transition-colors duration-200">
                         Xem đồ SALE
                     </a>
                 </div>
             </div>
-            <div class="relative">
-                <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80"
-                    alt="Áo thun NOVA.VN" class="w-full aspect-[4/5] object-cover bg-neutral-100" />
+            <div class="lg:col-span-6">
+                <div class="relative overflow-hidden bg-neutral-100">
+                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80"
+                        alt="Bộ sưu tập thời trang tối giản NOVA.VN"
+                        width="900" height="1125" fetchpriority="high" data-nova-img="1"
+                        class="w-full aspect-[4/5] object-cover bg-neutral-100" />
+                </div>
             </div>
         </div>
     </section>
 
     <!-- DANH MỤC NHANH -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div class="flex flex-wrap gap-3">
+    <asp:Panel ID="pnlCats" runat="server" CssClass="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 border-b border-neutral-100">
+        <div class="flex flex-wrap items-center gap-2.5">
+            <a href="<%: ResolveUrl("~/Products.aspx?sale=1") %>"
+                class="nova-focus text-xs uppercase tracking-wider font-semibold text-red-600 border border-red-200 bg-red-50/50 px-4 py-2 hover:border-red-600 transition-colors duration-200">
+                SALE
+            </a>
             <asp:Repeater ID="rptCats" runat="server">
                 <ItemTemplate>
-                    <a href='<%#: "Products.aspx?cat=" + Eval("CategoryID") %>'
-                        class="text-xs uppercase tracking-wider border border-neutral-200 px-4 py-2 hover:border-neutral-900 transition">
+                    <a href='<%#: ResolveUrl("~/Products.aspx?cat=" + Eval("CategoryID")) %>'
+                        class="nova-focus text-xs uppercase tracking-wider font-medium text-neutral-700 border border-neutral-200 px-4 py-2 hover:border-neutral-900 hover:text-neutral-900 transition-colors duration-200">
                         <%#: Eval("CategoryName") %>
                     </a>
                 </ItemTemplate>
             </asp:Repeater>
         </div>
-    </section>
+    </asp:Panel>
 
     <!-- 3 BANNER CHIẾN DỊCH -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-4">
-        <div class="grid md:grid-cols-3 gap-6">
-            <a href="<%: ResolveUrl("~/Products.aspx?sale=1") %>" class="group relative block overflow-hidden bg-neutral-100">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <a href="<%: ResolveUrl("~/Products.aspx?sale=1") %>"
+                class="nova-focus group relative block overflow-hidden bg-neutral-100">
                 <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80"
-                    alt="SALE mùa này" class="w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-500" />
-                <div class="absolute inset-0 bg-black/40 flex flex-col justify-end p-6">
-                    <p class="text-white text-xs uppercase tracking-wider">Giảm giá có hạn</p>
+                    alt="Chiến dịch SALE mùa này tại NOVA.VN"
+                    width="800" height="1000" loading="lazy" data-nova-img="1"
+                    class="w-full aspect-[4/5] object-cover group-hover:scale-105 transition-transform duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex flex-col justify-end p-6">
+                    <p class="text-neutral-200 text-xs uppercase tracking-[0.16em]">Ưu đãi có hạn</p>
                     <p class="font-serif text-2xl text-white mt-1">SALE đến 30%</p>
+                    <span class="mt-2.5 text-xs uppercase tracking-widest text-white/90 underline underline-offset-4">Xem ngay</span>
                 </div>
             </a>
-            <a href='<%: ResolveUrl("~/Products.aspx?kw=Áo sơ mi") %>' class="group relative block overflow-hidden bg-neutral-100">
+            <a href='<%: ResolveUrl("~/Products.aspx?kw=%C3%81o%20s%C6%A1%20mi") %>'
+                class="nova-focus group relative block overflow-hidden bg-neutral-100">
                 <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=80"
-                    alt="Áo sơ mi công sở" class="w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-500" />
-                <div class="absolute inset-0 bg-black/40 flex flex-col justify-end p-6">
-                    <p class="text-white text-xs uppercase tracking-wider">Phong cách công sở</p>
+                    alt="Bộ sưu tập Áo sơ mi công sở"
+                    width="800" height="1000" loading="lazy" data-nova-img="1"
+                    class="w-full aspect-[4/5] object-cover group-hover:scale-105 transition-transform duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex flex-col justify-end p-6">
+                    <p class="text-neutral-200 text-xs uppercase tracking-[0.16em]">Phong cách công sở</p>
                     <p class="font-serif text-2xl text-white mt-1">Áo sơ mi</p>
+                    <span class="mt-2.5 text-xs uppercase tracking-widest text-white/90 underline underline-offset-4">Khám phá</span>
                 </div>
             </a>
-            <a href='<%: ResolveUrl("~/Products.aspx?kw=Jeans") %>' class="group relative block overflow-hidden bg-neutral-100">
+            <a href="<%: ResolveUrl("~/Products.aspx?kw=Jeans") %>"
+                class="nova-focus group relative block overflow-hidden bg-neutral-100">
                 <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80"
-                    alt="Quần Jeans" class="w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-500" />
-                <div class="absolute inset-0 bg-black/40 flex flex-col justify-end p-6">
-                    <p class="text-white text-xs uppercase tracking-wider">Basics phối mọi outfit</p>
+                    alt="Bộ sưu tập Quần Jeans cơ bản"
+                    width="800" height="1000" loading="lazy" data-nova-img="1"
+                    class="w-full aspect-[4/5] object-cover group-hover:scale-105 transition-transform duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex flex-col justify-end p-6">
+                    <p class="text-neutral-200 text-xs uppercase tracking-[0.16em]">Basics phối mọi outfit</p>
                     <p class="font-serif text-2xl text-white mt-1">Quần Jeans</p>
+                    <span class="mt-2.5 text-xs uppercase tracking-widest text-white/90 underline underline-offset-4">Khám phá</span>
                 </div>
             </a>
         </div>
     </section>
 
     <!-- SẢN PHẨM NỔI BẬT -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
-        <div class="flex items-end justify-between border-b border-neutral-900 pb-3">
-            <h2 class="font-serif text-2xl lg:text-3xl">Sản phẩm nổi bật</h2>
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
+        <div class="flex items-end justify-between border-b border-neutral-900 pb-3 gap-4">
+            <h2 class="font-serif text-2xl lg:text-3xl text-neutral-900">Sản phẩm nổi bật</h2>
             <a href="<%: ResolveUrl("~/Products.aspx") %>"
-                class="text-xs uppercase tracking-wider hover:text-neutral-500 transition">Xem tất cả</a>
+                class="nova-focus text-xs uppercase tracking-wider font-medium text-neutral-600 hover:text-neutral-900 transition-colors duration-200 shrink-0">
+                Xem tất cả
+            </a>
         </div>
+
+        <asp:Panel ID="pnlNoFeatured" runat="server" Visible="false" CssClass="mt-8 border border-dashed border-neutral-300 py-12 text-center text-sm text-neutral-500">
+            Hiện chưa có sản phẩm nổi bật nào.
+        </asp:Panel>
+
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mt-8">
             <asp:Repeater ID="rptFeatured" runat="server">
                 <ItemTemplate>
-                    <a href='<%#: "ProductDetail.aspx?id=" + Eval("ProductID") %>' class="group block">
+                    <a href='<%#: ResolveUrl("~/ProductDetail.aspx?id=" + Eval("ProductID")) %>' class="nova-focus group block">
                         <div class="relative overflow-hidden bg-neutral-100">
-                            <img src='<%#: Eval("Thumbnail") %>' alt='<%#: Eval("ProductName") %>'
-                                class="aspect-[3/4] w-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                            <img src='<%#: ResolveProductImage(Eval("Thumbnail")) %>'
+                                alt='<%#: Eval("ProductName") %>'
+                                width="600" height="800" loading="lazy" data-nova-img="1"
+                                class="aspect-[3/4] w-full object-cover bg-neutral-100 group-hover:scale-105 transition-transform duration-500" />
                             <asp:Panel ID="pnlSale" runat="server" Visible='<%# (bool)Eval("HasSale") %>'
-                                CssClass="absolute top-2 left-2 bg-red-600 text-white text-[10px] font-semibold uppercase tracking-wider px-2 py-1">
+                                CssClass="absolute top-2.5 left-2.5 bg-red-600 text-white text-[10px] font-semibold uppercase tracking-wider px-2 py-1 nova-tabular">
                                 -<%#: Eval("DiscountPercent") %>%
                             </asp:Panel>
                         </div>
                         <div class="mt-3">
-                            <p class="text-[11px] uppercase tracking-wider text-neutral-500"><%#: Eval("Category.CategoryName") %></p>
-                            <h3 class="text-sm mt-1 leading-snug line-clamp-2 group-hover:underline"><%#: Eval("ProductName") %></h3>
-                            <div class="mt-1.5 flex items-baseline gap-2 text-sm font-medium">
-                                <span><%#: Eval("EffectivePrice", "{0:N0}₫") %></span>
+                            <p class="text-[11px] uppercase tracking-wider text-neutral-500 truncate">
+                                <%#: Eval("Category.CategoryName") %>
+                            </p>
+                            <h3 class="text-sm text-neutral-900 mt-1 leading-snug line-clamp-2 group-hover:underline">
+                                <%#: Eval("ProductName") %>
+                            </h3>
+                            <div class="mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-sm font-medium nova-tabular">
+                                <span class="text-neutral-900"><%#: Eval("EffectivePrice", "{0:N0}₫") %></span>
                                 <asp:Panel ID="pnlOldPrice" runat="server" Visible='<%# (bool)Eval("HasSale") %>'>
-                                    <span class="text-neutral-400 line-through font-normal"><%#: Eval("Price", "{0:N0}₫") %></span>
+                                    <span class="text-xs text-neutral-400 line-through font-normal"><%#: Eval("Price", "{0:N0}₫") %></span>
                                 </asp:Panel>
                             </div>
                         </div>
@@ -113,42 +148,56 @@
     <!-- BĂNG EDITORIAL -->
     <section class="bg-neutral-950 text-white mt-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 text-center">
-            <p class="font-serif text-2xl lg:text-4xl leading-snug max-w-3xl mx-auto">
+            <p class="text-xs uppercase tracking-[0.2em] text-neutral-400">Triết lý thiết kế NOVA.VN</p>
+            <p class="font-serif nova-heading-balance text-2xl lg:text-4xl leading-snug max-w-3xl mx-auto mt-3">
                 Ít mà chất — mỗi món trong tủ đồ NOVA đều mặc được 365 ngày.
             </p>
             <a href="<%: ResolveUrl("~/Products.aspx") %>"
-                class="inline-block mt-8 border border-white text-white hover:bg-white hover:text-neutral-900 px-6 py-3 text-xs font-semibold uppercase tracking-widest transition">
+                class="nova-focus inline-block mt-8 border border-white text-white hover:bg-white hover:text-neutral-900 px-6 py-3 text-xs font-semibold uppercase tracking-widest transition-colors duration-200">
                 Khám phá bộ sưu tập
             </a>
         </div>
     </section>
 
     <!-- SẢN PHẨM MỚI NHẤT -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14">
-        <div class="flex items-end justify-between border-b border-neutral-900 pb-3">
-            <h2 class="font-serif text-2xl lg:text-3xl">Mới nhất</h2>
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-6">
+        <div class="flex items-end justify-between border-b border-neutral-900 pb-3 gap-4">
+            <h2 class="font-serif text-2xl lg:text-3xl text-neutral-900">Sản phẩm mới</h2>
             <a href="<%: ResolveUrl("~/Products.aspx") %>"
-                class="text-xs uppercase tracking-wider hover:text-neutral-500 transition">Xem tất cả</a>
+                class="nova-focus text-xs uppercase tracking-wider font-medium text-neutral-600 hover:text-neutral-900 transition-colors duration-200 shrink-0">
+                Xem tất cả
+            </a>
         </div>
+
+        <asp:Panel ID="pnlNoLatest" runat="server" Visible="false" CssClass="mt-8 border border-dashed border-neutral-300 py-12 text-center text-sm text-neutral-500">
+            Hiện chưa có sản phẩm mới nào.
+        </asp:Panel>
+
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mt-8">
             <asp:Repeater ID="rptLatest" runat="server">
                 <ItemTemplate>
-                    <a href='<%#: "ProductDetail.aspx?id=" + Eval("ProductID") %>' class="group block">
+                    <a href='<%#: ResolveUrl("~/ProductDetail.aspx?id=" + Eval("ProductID")) %>' class="nova-focus group block">
                         <div class="relative overflow-hidden bg-neutral-100">
-                            <img src='<%#: Eval("Thumbnail") %>' alt='<%#: Eval("ProductName") %>'
-                                class="aspect-[3/4] w-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                            <img src='<%#: ResolveProductImage(Eval("Thumbnail")) %>'
+                                alt='<%#: Eval("ProductName") %>'
+                                width="600" height="800" loading="lazy" data-nova-img="1"
+                                class="aspect-[3/4] w-full object-cover bg-neutral-100 group-hover:scale-105 transition-transform duration-500" />
                             <asp:Panel ID="pnlSale" runat="server" Visible='<%# (bool)Eval("HasSale") %>'
-                                CssClass="absolute top-2 left-2 bg-red-600 text-white text-[10px] font-semibold uppercase tracking-wider px-2 py-1">
+                                CssClass="absolute top-2.5 left-2.5 bg-red-600 text-white text-[10px] font-semibold uppercase tracking-wider px-2 py-1 nova-tabular">
                                 -<%#: Eval("DiscountPercent") %>%
                             </asp:Panel>
                         </div>
                         <div class="mt-3">
-                            <p class="text-[11px] uppercase tracking-wider text-neutral-500"><%#: Eval("Category.CategoryName") %></p>
-                            <h3 class="text-sm mt-1 leading-snug line-clamp-2 group-hover:underline"><%#: Eval("ProductName") %></h3>
-                            <div class="mt-1.5 flex items-baseline gap-2 text-sm font-medium">
-                                <span><%#: Eval("EffectivePrice", "{0:N0}₫") %></span>
+                            <p class="text-[11px] uppercase tracking-wider text-neutral-500 truncate">
+                                <%#: Eval("Category.CategoryName") %>
+                            </p>
+                            <h3 class="text-sm text-neutral-900 mt-1 leading-snug line-clamp-2 group-hover:underline">
+                                <%#: Eval("ProductName") %>
+                            </h3>
+                            <div class="mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-sm font-medium nova-tabular">
+                                <span class="text-neutral-900"><%#: Eval("EffectivePrice", "{0:N0}₫") %></span>
                                 <asp:Panel ID="pnlOldPrice" runat="server" Visible='<%# (bool)Eval("HasSale") %>'>
-                                    <span class="text-neutral-400 line-through font-normal"><%#: Eval("Price", "{0:N0}₫") %></span>
+                                    <span class="text-xs text-neutral-400 line-through font-normal"><%#: Eval("Price", "{0:N0}₫") %></span>
                                 </asp:Panel>
                             </div>
                         </div>
