@@ -141,6 +141,13 @@
                         </div>
 
                         <script id="novaVariantsData" type="application/json"><%= VariantsJson %></script>
+                        <noscript>
+                            <div class="mt-4 border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900">
+                                Trình duyệt đang tắt JavaScript. Hệ thống đã chọn sẵn biến thể mặc định:
+                                <strong><%= HttpUtility.HtmlEncode(SelectedColorName) %> / Size <%= HttpUtility.HtmlEncode(SelectedSizeName) %></strong>
+                                (SKU: <%= HttpUtility.HtmlEncode(SelectedSku) %>). Bật JavaScript để đổi nhanh màu sắc và kích cỡ khác.
+                            </div>
+                        </noscript>
                     </asp:Panel>
 
                     <!-- THÔNG BÁO THÊM GIỎ HÀNG -->

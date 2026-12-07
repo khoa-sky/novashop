@@ -70,7 +70,7 @@
                     <span class="mt-2.5 text-xs uppercase tracking-widest text-white/90 underline underline-offset-4">Xem ngay</span>
                 </div>
             </a>
-            <a href='<%: ResolveUrl("~/Products.aspx?kw=%C3%81o%20s%C6%A1%20mi") %>'
+            <a href="<%= HttpUtility.HtmlAttributeEncode(BannerShirtUrl) %>"
                 class="nova-focus group relative block overflow-hidden bg-neutral-100">
                 <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=80"
                     alt="Bộ sưu tập Áo sơ mi công sở"
@@ -82,7 +82,7 @@
                     <span class="mt-2.5 text-xs uppercase tracking-widest text-white/90 underline underline-offset-4">Khám phá</span>
                 </div>
             </a>
-            <a href="<%: ResolveUrl("~/Products.aspx?kw=Jeans") %>"
+            <a href="<%= HttpUtility.HtmlAttributeEncode(BannerJeansUrl) %>"
                 class="nova-focus group relative block overflow-hidden bg-neutral-100">
                 <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80"
                     alt="Bộ sưu tập Quần Jeans cơ bản"

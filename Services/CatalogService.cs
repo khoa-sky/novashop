@@ -48,6 +48,11 @@ namespace NovaShop.Services
 
         public static List<Product> SearchProducts(int? categoryId, string keyword, bool onlySale, string sortBy, int page, int pageSize, out int totalCount)
         {
+            return SearchProducts(categoryId, keyword, onlySale, sortBy, page, pageSize, out totalCount, null, null);
+        }
+
+        public static List<Product> SearchProducts(int? categoryId, string keyword, bool onlySale, string sortBy, int page, int pageSize, out int totalCount, decimal? minPrice, decimal? maxPrice)
+        {
             using (var db = new ShopDbContext())
             {
                 var query = db.Products
@@ -70,15 +75,27 @@ namespace NovaShop.Services
                     query = query.Where(p => p.ProductName.Contains(kw) || p.Description.Contains(kw));
                 }
 
+                if (minPrice.HasValue && minPrice.Value > 0)
+                {
+                    decimal min = minPrice.Value;
+                    query = query.Where(p => ((p.SalePrice.HasValue && p.SalePrice.Value > 0 && p.SalePrice.Value < p.Price) ? p.SalePrice.Value : p.Price) >= min);
+                }
+
+                if (maxPrice.HasValue && maxPrice.Value > 0)
+                {
+                    decimal max = maxPrice.Value;
+                    query = query.Where(p => ((p.SalePrice.HasValue && p.SalePrice.Value > 0 && p.SalePrice.Value < p.Price) ? p.SalePrice.Value : p.Price) <= max);
+                }
+
                 totalCount = query.Count();
 
                 switch (sortBy)
                 {
                     case "price_asc":
-                        query = query.OrderBy(p => p.SalePrice.HasValue && p.SalePrice.Value > 0 ? p.SalePrice.Value : p.Price);
+                        query = query.OrderBy(p => (p.SalePrice.HasValue && p.SalePrice.Value > 0 && p.SalePrice.Value < p.Price) ? p.SalePrice.Value : p.Price);
                         break;
                     case "price_desc":
-                        query = query.OrderByDescending(p => p.SalePrice.HasValue && p.SalePrice.Value > 0 ? p.SalePrice.Value : p.Price);
+                        query = query.OrderByDescending(p => (p.SalePrice.HasValue && p.SalePrice.Value > 0 && p.SalePrice.Value < p.Price) ? p.SalePrice.Value : p.Price);
                         break;
                     case "name_asc":
                         query = query.OrderBy(p => p.ProductName);

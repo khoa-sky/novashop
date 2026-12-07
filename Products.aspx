@@ -21,7 +21,7 @@
         </div>
 
         <!-- THANH BỘ LỌC -->
-        <div class="mt-6 bg-neutral-50 border border-neutral-200 p-4 md:p-5 grid gap-4 md:grid-cols-12 items-end">
+        <asp:Panel ID="pnlSearchFilter" runat="server" DefaultButton="btnFilter" CssClass="mt-6 bg-neutral-50 border border-neutral-200 p-4 md:p-5 grid gap-4 md:grid-cols-12 items-end">
             <div class="md:col-span-4">
                 <label for="<%= txtSearch.ClientID %>" class="block text-xs uppercase tracking-wider font-medium text-neutral-600 mb-1.5">
                     Tìm kiếm
@@ -56,14 +56,34 @@
                 <asp:LinkButton ID="btnClear" runat="server" Text="Xóa bộ lọc" OnClick="btnClear_Click" Visible="false"
                     CssClass="nova-focus text-xs text-neutral-600 hover:text-neutral-900 underline underline-offset-2 text-center transition-colors" />
             </div>
-            <div class="md:col-span-12 flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-neutral-200/80">
+
+            <div class="md:col-span-3">
+                <label for="<%= txtMinPrice.ClientID %>" class="block text-xs uppercase tracking-wider font-medium text-neutral-600 mb-1.5">
+                    Giá từ (₫)
+                </label>
+                <asp:TextBox ID="txtMinPrice" runat="server" TextMode="Number" min="0" step="10000" MaxLength="12"
+                    CssClass="w-full bg-white border border-neutral-300 px-3.5 py-2 text-sm nova-tabular focus:outline-none focus:border-neutral-900 transition-colors"
+                    placeholder="Ví dụ: 150000" autocomplete="off"></asp:TextBox>
+            </div>
+            <div class="md:col-span-3">
+                <label for="<%= txtMaxPrice.ClientID %>" class="block text-xs uppercase tracking-wider font-medium text-neutral-600 mb-1.5">
+                    Giá đến (₫)
+                </label>
+                <asp:TextBox ID="txtMaxPrice" runat="server" TextMode="Number" min="0" step="10000" MaxLength="12"
+                    CssClass="w-full bg-white border border-neutral-300 px-3.5 py-2 text-sm nova-tabular focus:outline-none focus:border-neutral-900 transition-colors"
+                    placeholder="Ví dụ: 500000" autocomplete="off"></asp:TextBox>
+            </div>
+            <div class="md:col-span-6 flex items-center pb-2">
                 <label for="<%= chkSale.ClientID %>" class="inline-flex items-center gap-2 text-sm text-neutral-700 select-none cursor-pointer">
                     <asp:CheckBox ID="chkSale" runat="server" CssClass="accent-neutral-900" />
                     <span>Chỉ xem sản phẩm đang giảm giá (SALE)</span>
                 </label>
+            </div>
+
+            <div class="md:col-span-12">
                 <asp:Literal ID="litActiveFilters" runat="server"></asp:Literal>
             </div>
-        </div>
+        </asp:Panel>
 
         <!-- TRẠNG THÁI TRỐNG -->
         <asp:Panel ID="pnlEmpty" runat="server" Visible="false" CssClass="mt-14 text-center py-16 px-4 border border-dashed border-neutral-300 bg-neutral-50/50">
