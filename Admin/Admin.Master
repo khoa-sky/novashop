@@ -5,25 +5,52 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><%: Page.Title %> - Quản trị NOVA.VN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'Georgia', 'serif']
+                    }
+                }
+            }
+        };
+    </script>
     <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
 </head>
 <body class="bg-neutral-100 text-neutral-900">
-    <form id="formAdmin" runat="server" class="min-h-screen flex">
+    <form id="formAdmin" runat="server" class="min-h-screen lg:flex">
         <!-- SIDEBAR ADMIN -->
-        <aside class="w-64 bg-neutral-950 text-neutral-300 p-4 space-y-2">
-            <div class="text-white font-bold text-lg px-3 py-2 border-b border-neutral-800">NOVA Admin</div>
-            <nav class="space-y-1 text-sm pt-2">
-                <a href="<%: ResolveUrl("~/Admin/Default.aspx") %>" class="block px-3 py-2 rounded hover:bg-neutral-800">Tổng quan</a>
-                <a href="<%: ResolveUrl("~/Admin/Categories.aspx") %>" class="block px-3 py-2 rounded hover:bg-neutral-800">Danh mục</a>
-                <a href="<%: ResolveUrl("~/Admin/Products.aspx") %>" class="block px-3 py-2 rounded hover:bg-neutral-800">Sản phẩm</a>
-                <a href="<%: ResolveUrl("~/Admin/ProductVariants.aspx") %>" class="block px-3 py-2 rounded hover:bg-neutral-800">Biến thể Size/Màu</a>
-                <a href="<%: ResolveUrl("~/Admin/Orders.aspx") %>" class="block px-3 py-2 rounded hover:bg-neutral-800">Đơn hàng</a>
+        <aside class="w-full lg:w-64 lg:min-h-screen bg-neutral-950 text-neutral-300 flex flex-col">
+            <div class="px-5 py-5 border-b border-neutral-800">
+                <a href="<%: ResolveUrl("~/Admin/Default.aspx") %>" class="font-serif font-bold text-lg tracking-[0.2em] text-white">NOVA<span class="text-neutral-500">.</span>ADMIN</a>
+                <p class="mt-1 text-[10px] uppercase tracking-widest text-neutral-500">Bảng điều khiển</p>
+            </div>
+
+            <nav class="flex-1 p-3 space-y-1 text-sm" aria-label="Điều hướng quản trị">
+                <asp:HyperLink ID="lnkDashboard" runat="server" NavigateUrl="~/Admin/Default.aspx">Tổng quan</asp:HyperLink>
+                <asp:HyperLink ID="lnkCategories" runat="server" NavigateUrl="~/Admin/Categories.aspx">Danh mục</asp:HyperLink>
+                <asp:HyperLink ID="lnkProducts" runat="server" NavigateUrl="~/Admin/Products.aspx">Sản phẩm</asp:HyperLink>
+                <asp:HyperLink ID="lnkVariants" runat="server" NavigateUrl="~/Admin/ProductVariants.aspx">Biến thể Size/Màu</asp:HyperLink>
+                <asp:HyperLink ID="lnkOrders" runat="server" NavigateUrl="~/Admin/Orders.aspx">Đơn hàng</asp:HyperLink>
+                <div class="pt-2 mt-2 border-t border-neutral-800">
+                    <a href="<%: ResolveUrl("~/Default.aspx") %>" class="block px-3 py-2 rounded-md text-neutral-400 hover:bg-neutral-800 hover:text-white transition">Về cửa hàng</a>
+                </div>
             </nav>
+
+            <div class="p-3 border-t border-neutral-800 text-sm">
+                <p class="px-2 py-1 text-neutral-500">Xin chào,<br /><span class="text-white font-medium"><asp:Literal ID="litAdminName" runat="server" /></span></p>
+                <asp:LinkButton ID="btnLogout" runat="server" OnClick="btnLogout_Click" CausesValidation="false" CssClass="mt-1 block w-full text-left px-2 py-2 rounded-md text-neutral-400 hover:bg-neutral-800 hover:text-white transition cursor-pointer">Đăng xuất</asp:LinkButton>
+            </div>
         </aside>
 
         <!-- NỘI DUNG CHÍNH ADMIN -->
-        <main class="flex-1 p-6">
+        <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
             <asp:ContentPlaceHolder ID="MainContent" runat="server" />
         </main>
     </form>
