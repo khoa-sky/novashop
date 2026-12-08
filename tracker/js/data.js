@@ -75,7 +75,7 @@ window.NOVA_DATA = {
     nodes: 483,
     edges: 1050,
     communities: 32,
-    htmlPath: "graphify-out/graph.html"
+    htmlPath: "../graphify-out/graph.html"
   }
 };
 
