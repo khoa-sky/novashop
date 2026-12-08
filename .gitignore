@@ -30,6 +30,11 @@ bld/
 packages/
 !**/packages/build/
 
+# Graphify local rebuild cache
+graphify-out/cache/
+graphify-out/.graphify_*
+graphify-out/manifest.json
+
 # Local SQL Server Database files
 App_Data/*.mdf
 App_Data/*.ldf
