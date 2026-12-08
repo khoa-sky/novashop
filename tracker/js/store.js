@@ -1,5 +1,5 @@
 window.NovaStore = (function () {
-  const KEY = "novashop_tracker_todos_v2";
+  const KEY = "novashop_tracker_todos_v3";
 
   function load() {
     try {

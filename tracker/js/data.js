@@ -6,7 +6,7 @@ window.NOVA_DATA = {
     { code: "GĐ 4", name: "Services & Git", pct: 100 },
     { code: "GĐ 5", name: "UI Người dùng", pct: 100 },
     { code: "GĐ 6", name: "UI Admin", pct: 100 },
-    { code: "GĐ 7", name: "Kiểm thử E2E", pct: 0 },
+    { code: "GĐ 7", name: "Kiểm thử E2E", pct: 25 },
     { code: "GĐ 8", name: "Báo cáo & Bảo vệ", pct: 0 }
   ],
 
@@ -58,15 +58,23 @@ window.NOVA_DATA = {
     { id: "t15", text: "Admin/Products.aspx: CRUD sản phẩm + upload ảnh", owner: "TV4", done: true },
     { id: "t16", text: "Admin/ProductVariants.aspx: quản lý màu/size/tồn kho", owner: "TV4", done: true },
     { id: "t17", text: "Admin/Orders.aspx: lọc & đổi trạng thái đơn", owner: "TV4", done: true },
-    { id: "t18", text: "Tích hợp 4 nhánh vào develop", owner: "TV1", done: false },
-    { id: "t19", text: "Kiểm thử E2E sau tích hợp", owner: "TV1", done: false },
-    { id: "t20", text: "Báo cáo và slide bảo vệ", owner: "TV1", done: false }
+    { id: "t18", text: "Merge 5 nhánh vào master + verify MSBuild", owner: "TV1", done: true },
+
+    { id: "t19", text: "E2E: Giỏ hàng → Đặt hàng Transaction → Trừ kho & Hủy hoàn kho", owner: "TV1", done: false },
+    { id: "t20", text: "E2E: Test responsive mobile + lọc/tìm kiếm/chọn biến thể hết hàng", owner: "TV2", done: false },
+    { id: "t21", text: "E2E: Test Đăng ký/Đăng nhập/returnUrl & chặn khách vào /Admin/*", owner: "TV3", done: false },
+    { id: "t22", text: "E2E: Test CRUD Admin, upload ảnh, cảnh báo tồn kho & KPI Dashboard", owner: "TV4", done: false },
+
+    { id: "t23", text: "Báo cáo Word: Tổng quan, Kiến trúc EF6/ERD, Git Flow & tổng hợp file", owner: "TV1", done: false },
+    { id: "t24", text: "Slide + chụp ảnh màn hình Storefront (Trang chủ, Lọc, Chi tiết SP)", owner: "TV2", done: false },
+    { id: "t25", text: "Báo cáo phần Auth/Bảo mật SHA-256 + kịch bản demo tài khoản & đơn hàng", owner: "TV3", done: false },
+    { id: "t26", text: "Báo cáo & ảnh màn hình phân hệ Admin (Dashboard, CRUD, Đơn hàng)", owner: "TV4", done: false }
   ],
 
   graph: {
-    nodes: 350,
-    edges: 609,
-    communities: 28,
+    nodes: 483,
+    edges: 1050,
+    communities: 32,
     htmlPath: "graphify-out/graph.html"
   }
 };
