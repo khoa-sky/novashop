@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Data.Entity;
 using System.Globalization;
 using System.Linq;
@@ -13,19 +13,29 @@ namespace NovaShop.Admin
     {
         protected global::System.Web.UI.WebControls.HiddenField hfProductID;
         protected global::System.Web.UI.WebControls.HiddenField hfVariantID;
+        protected global::System.Web.UI.WebControls.Label lblProduct;
         protected global::System.Web.UI.WebControls.DropDownList ddlProduct;
         protected global::System.Web.UI.WebControls.Literal litSelectedProduct;
         protected global::System.Web.UI.WebControls.Panel pnlNoProduct;
-        protected global::System.Web.UI.WebControls.Repeater rptVariants;
         protected global::System.Web.UI.WebControls.Literal litVariantCount;
+        protected global::System.Web.UI.WebControls.Repeater rptVariants;
         protected global::System.Web.UI.WebControls.Panel pnlEmptyVariants;
         protected global::System.Web.UI.WebControls.Panel pnlVariantForm;
         protected global::System.Web.UI.WebControls.Literal litVariantFormMode;
         protected global::System.Web.UI.WebControls.Label lblVariantMessage;
+        protected global::System.Web.UI.WebControls.ValidationSummary vsVariant;
+        protected global::System.Web.UI.WebControls.Label lblSKU;
         protected global::System.Web.UI.WebControls.TextBox txtSKU;
+        protected global::System.Web.UI.WebControls.Label lblColorName;
         protected global::System.Web.UI.WebControls.TextBox txtColorName;
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvColorName;
+        protected global::System.Web.UI.WebControls.Label lblSizeName;
         protected global::System.Web.UI.WebControls.DropDownList ddlSizeName;
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvSizeName;
+        protected global::System.Web.UI.WebControls.Label lblStockQuantity;
         protected global::System.Web.UI.WebControls.TextBox txtStockQuantity;
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvStockQuantity;
+        protected global::System.Web.UI.WebControls.RangeValidator rvStockQuantity;
         protected global::System.Web.UI.WebControls.Button btnSaveVariant;
         protected global::System.Web.UI.WebControls.Button btnCancelVariant;
 
@@ -52,6 +62,7 @@ namespace NovaShop.Admin
         protected void ddlProduct_SelectedIndexChanged(object sender, EventArgs e)
         {
             hfProductID.Value = ddlProduct.SelectedValue ?? string.Empty;
+            lblVariantMessage.Visible = false;
             ClearVariantForm();
             SetSelectedProduct();
             BindVariants();
@@ -91,7 +102,7 @@ namespace NovaShop.Admin
                 return;
             }
 
-            string sizeName = ddlSizeName.SelectedValue ?? string.Empty;
+            string sizeName = (ddlSizeName.SelectedValue ?? string.Empty).Trim();
             if (sizeName.Length == 0)
             {
                 SetVariantMessage("Chọn size.", false);
@@ -119,10 +130,26 @@ namespace NovaShop.Admin
                     return;
                 }
 
+                // Kiểm tra trùng cặp Màu sắc + Size trong cùng 1 sản phẩm
+                var existingSameProduct = db.ProductVariants
+                    .Where(v => v.ProductID == productId && v.VariantID != variantId)
+                    .Select(v => new { v.ColorName, v.SizeName })
+                    .ToList();
+
+                bool duplicateColorSize = existingSameProduct.Any(v =>
+                    string.Equals((v.ColorName ?? string.Empty).Trim(), colorName, StringComparison.OrdinalIgnoreCase) &&
+                    string.Equals((v.SizeName ?? string.Empty).Trim(), sizeName, StringComparison.OrdinalIgnoreCase));
+
+                if (duplicateColorSize)
+                {
+                    SetVariantMessage("Biến thể màu “" + colorName + "” - Size " + sizeName + " đã tồn tại cho sản phẩm này.", false);
+                    return;
+                }
+
                 string sku = (txtSKU.Text ?? string.Empty).Trim();
                 if (sku.Length == 0)
                 {
-                    sku = GenerateSku(productId);
+                    sku = GenerateUniqueSku(db, productId, sizeName);
                 }
 
                 if (sku.Length > 60)
@@ -131,9 +158,10 @@ namespace NovaShop.Admin
                     return;
                 }
 
-                if (db.ProductVariants.Any(v => v.SKU == sku && v.VariantID != variantId))
+                string skuNormalized = sku.ToUpperInvariant();
+                if (db.ProductVariants.Any(v => v.VariantID != variantId && v.SKU != null && v.SKU.ToUpper() == skuNormalized))
                 {
-                    SetVariantMessage("SKU đã tồn tại. Nhập SKU khác.", false);
+                    SetVariantMessage("Mã SKU “" + sku + "” đã tồn tại. Vui lòng nhập SKU khác.", false);
                     return;
                 }
 
@@ -150,7 +178,7 @@ namespace NovaShop.Admin
 
                     db.ProductVariants.Add(variant);
                     db.SaveChanges();
-                    SetVariantMessage("Đã thêm biến thể.", true);
+                    SetVariantMessage("Đã thêm biến thể “" + colorName + " / Size " + sizeName + "”.", true);
                 }
                 else
                 {
@@ -168,7 +196,7 @@ namespace NovaShop.Admin
                     variant.SizeName = sizeName;
                     variant.StockQuantity = stockQuantity;
                     db.SaveChanges();
-                    SetVariantMessage("Đã lưu thay đổi biến thể.", true);
+                    SetVariantMessage("Đã lưu thay đổi biến thể “" + colorName + " / Size " + sizeName + "”.", true);
                 }
             }
 
@@ -179,6 +207,7 @@ namespace NovaShop.Admin
         protected void btnCancelVariant_Click(object sender, EventArgs e)
         {
             ClearVariantForm();
+            lblVariantMessage.Visible = false;
         }
 
         protected void rptVariants_ItemCommand(object source, RepeaterCommandEventArgs e)
@@ -225,7 +254,8 @@ namespace NovaShop.Admin
                     btnSaveVariant.Text = "Lưu thay đổi";
                     btnCancelVariant.Visible = true;
                     litVariantFormMode.Text = "Đang sửa biến thể #" + variant.VariantID.ToString(CultureInfo.InvariantCulture);
-                    Page.SetFocus("txtColorName");
+                    lblVariantMessage.Visible = false;
+                    Page.SetFocus(txtColorName);
                 }
 
                 return;
@@ -244,13 +274,14 @@ namespace NovaShop.Admin
 
                     if (db.OrderDetails.Any(od => od.VariantID == variantId))
                     {
-                        SetVariantMessage("Không xóa biến thể đã có trong lịch sử đơn hàng. Hãy đặt tồn kho về 0.", false);
+                        SetVariantMessage("Không thể xóa biến thể đã có trong lịch sử đơn hàng. Hãy cập nhật tồn kho về 0.", false);
                         return;
                     }
 
+                    string label = variant.ColorName + " / Size " + variant.SizeName;
                     db.ProductVariants.Remove(variant);
                     db.SaveChanges();
-                    SetVariantMessage("Đã xóa biến thể.", true);
+                    SetVariantMessage("Đã xóa biến thể “" + label + "”.", true);
                 }
 
                 BindVariants();
@@ -291,7 +322,7 @@ namespace NovaShop.Admin
 
                 variant.StockQuantity = stockQuantity;
                 db.SaveChanges();
-                SetVariantMessage("Đã cập nhật tồn kho.", true);
+                SetVariantMessage("Đã cập nhật tồn kho “" + variant.ColorName + " / Size " + variant.SizeName + "” thành " + stockQuantity.ToString(CultureInfo.InvariantCulture) + ".", true);
             }
 
             BindVariants();
@@ -313,7 +344,7 @@ namespace NovaShop.Admin
                 foreach (var product in products)
                 {
                     string value = product.ProductID.ToString(CultureInfo.InvariantCulture);
-                    ddlProduct.Items.Add(new ListItem(product.ProductName, value));
+                    ddlProduct.Items.Add(new ListItem(product.ProductName + " (#" + value + ")", value));
                 }
 
                 if (!string.IsNullOrEmpty(selectedProduct) && ddlProduct.Items.FindByValue(selectedProduct) != null)
@@ -351,8 +382,9 @@ namespace NovaShop.Admin
                 var variants = db.ProductVariants
                     .Include(v => v.Product)
                     .Where(v => v.ProductID == productId)
+                    .ToList()
                     .OrderBy(v => v.ColorName)
-                    .ThenBy(v => v.SizeName)
+                    .ThenBy(v => SizeRank(v.SizeName))
                     .ThenBy(v => v.SKU)
                     .ToList();
 
@@ -407,14 +439,67 @@ namespace NovaShop.Admin
 
         private void SetVariantMessage(string message, bool success)
         {
-            lblVariantMessage.Text = message;
-            lblVariantMessage.CssClass = success ? "mt-4 block text-sm font-medium text-green-800" : "mt-4 block text-sm font-medium text-red-700";
+            lblVariantMessage.Visible = true;
+            lblVariantMessage.Text = HttpUtility.HtmlEncode(message ?? string.Empty);
+            lblVariantMessage.CssClass = success
+                ? "mt-4 block border border-green-200 bg-green-50 p-3 text-sm font-medium text-green-900"
+                : "mt-4 block border border-red-200 bg-red-50 p-3 text-sm font-medium text-red-800";
         }
 
-        private string GenerateSku(int productId)
+        private static int SizeRank(string size)
         {
-            string suffix = Guid.NewGuid().ToString("N").Substring(0, 8).ToUpperInvariant();
-            return "NV-" + productId.ToString(CultureInfo.InvariantCulture) + "-" + suffix;
+            switch ((size ?? string.Empty).Trim().ToUpperInvariant())
+            {
+                case "XS": return 0;
+                case "S": return 1;
+                case "M": return 2;
+                case "L": return 3;
+                case "XL": return 4;
+                case "XXL": return 5;
+                default: return 10;
+            }
+        }
+
+        private static string GenerateUniqueSku(ShopDbContext db, int productId, string sizeName)
+        {
+            string cleanSize = (sizeName ?? "SZ").Trim().ToUpperInvariant();
+            string candidate;
+            do
+            {
+                string suffix = Guid.NewGuid().ToString("N").Substring(0, 6).ToUpperInvariant();
+                candidate = "NV-" + productId.ToString(CultureInfo.InvariantCulture) + "-" + cleanSize + "-" + suffix;
+            }
+            while (db.ProductVariants.Any(v => v.SKU == candidate));
+
+            return candidate;
+        }
+
+        protected string StockBadgeCss(object value)
+        {
+            int stock = Convert.ToInt32(value ?? 0, CultureInfo.InvariantCulture);
+            if (stock <= 0)
+            {
+                return "inline-flex border border-red-300 bg-red-50 px-2 py-0.5 text-xs font-semibold text-red-700";
+            }
+            if (stock < 5)
+            {
+                return "inline-flex border border-amber-300 bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-800";
+            }
+            return "font-semibold text-neutral-900";
+        }
+
+        protected string FormatStockLabel(object value)
+        {
+            int stock = Convert.ToInt32(value ?? 0, CultureInfo.InvariantCulture);
+            if (stock <= 0)
+            {
+                return "Hết hàng (0)";
+            }
+            if (stock < 5)
+            {
+                return "Sắp hết (" + stock.ToString(CultureInfo.InvariantCulture) + ")";
+            }
+            return stock.ToString(CultureInfo.InvariantCulture);
         }
 
         protected string Encode(object value)

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Data.Entity;
 using System.Globalization;
 using System.Linq;
@@ -36,9 +36,8 @@ namespace NovaShop.Admin
             {
                 decimal totalRevenue = db.Orders
                     .Where(o => o.OrderStatus == "Completed")
-                    .Select(o => o.TotalAmount)
-                    .ToList()
-                    .Sum();
+                    .Select(o => (decimal?)o.TotalAmount)
+                    .Sum() ?? 0m;
 
                 int totalOrders = db.Orders.Count();
                 int pendingOrders = db.Orders.Count(o => o.OrderStatus == "Pending");
@@ -53,17 +52,16 @@ namespace NovaShop.Admin
                     .ToList();
 
                 var recentOrders = db.Orders
-                    .Include(o => o.OrderDetails.Select(od => od.Variant.Product))
                     .OrderByDescending(o => o.OrderDate)
                     .ThenByDescending(o => o.OrderID)
                     .Take(5)
                     .ToList();
 
                 litTotalRevenue.Text = FormatMoney(totalRevenue);
-                litTotalOrders.Text = totalOrders.ToString(VietnameseCulture);
-                litPendingOrders.Text = pendingOrders.ToString(VietnameseCulture);
-                litActiveProducts.Text = activeProducts.ToString(VietnameseCulture);
-                litLowStockCount.Text = lowStock.Count.ToString(VietnameseCulture);
+                litTotalOrders.Text = totalOrders.ToString("N0", VietnameseCulture);
+                litPendingOrders.Text = pendingOrders.ToString("N0", VietnameseCulture);
+                litActiveProducts.Text = activeProducts.ToString("N0", VietnameseCulture);
+                litLowStockCount.Text = lowStock.Count.ToString("N0", VietnameseCulture);
 
                 rptLowStock.DataSource = lowStock;
                 rptLowStock.DataBind();

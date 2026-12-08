@@ -1,5 +1,4 @@
-using System;
-using System.Data.Entity;
+﻿using System;
 using System.Globalization;
 using System.Linq;
 using System.Text;
@@ -13,18 +12,26 @@ namespace NovaShop.Admin
 {
     public partial class Categories : Page
     {
-        protected global::System.Web.UI.WebControls.Repeater rptCategories;
         protected global::System.Web.UI.WebControls.Literal litCategoryCount;
+        protected global::System.Web.UI.WebControls.Repeater rptCategories;
         protected global::System.Web.UI.WebControls.Panel pnlEmptyCategories;
-        protected global::System.Web.UI.WebControls.HiddenField hfCategoryID;
-        protected global::System.Web.UI.WebControls.TextBox txtCategoryName;
-        protected global::System.Web.UI.WebControls.TextBox txtSlug;
-        protected global::System.Web.UI.WebControls.TextBox txtDisplayOrder;
-        protected global::System.Web.UI.WebControls.CheckBox chkCategoryIsActive;
-        protected global::System.Web.UI.WebControls.Button btnSaveCategory;
-        protected global::System.Web.UI.WebControls.Button btnCancelCategory;
         protected global::System.Web.UI.WebControls.Literal litCategoryFormMode;
         protected global::System.Web.UI.WebControls.Label lblCategoryMessage;
+        protected global::System.Web.UI.WebControls.ValidationSummary vsCategory;
+        protected global::System.Web.UI.WebControls.HiddenField hfCategoryID;
+        protected global::System.Web.UI.WebControls.Label lblCategoryName;
+        protected global::System.Web.UI.WebControls.TextBox txtCategoryName;
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvCategoryName;
+        protected global::System.Web.UI.WebControls.Label lblCategorySlug;
+        protected global::System.Web.UI.WebControls.TextBox txtSlug;
+        protected global::System.Web.UI.WebControls.Label lblDisplayOrder;
+        protected global::System.Web.UI.WebControls.TextBox txtDisplayOrder;
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvDisplayOrder;
+        protected global::System.Web.UI.WebControls.RangeValidator rvDisplayOrder;
+        protected global::System.Web.UI.WebControls.CheckBox chkCategoryIsActive;
+        protected global::System.Web.UI.WebControls.Label lblCategoryIsActive;
+        protected global::System.Web.UI.WebControls.Button btnSaveCategory;
+        protected global::System.Web.UI.WebControls.Button btnCancelCategory;
 
         protected void Page_Init(object sender, EventArgs e)
         {
@@ -130,6 +137,7 @@ namespace NovaShop.Admin
         protected void btnCancelCategory_Click(object sender, EventArgs e)
         {
             ClearCategoryForm();
+            lblCategoryMessage.Visible = false;
         }
 
         protected void rptCategories_ItemCommand(object source, RepeaterCommandEventArgs e)
@@ -160,7 +168,8 @@ namespace NovaShop.Admin
                     btnSaveCategory.Text = "Lưu thay đổi";
                     btnCancelCategory.Visible = true;
                     litCategoryFormMode.Text = "Đang sửa danh mục #" + category.CategoryID.ToString(CultureInfo.InvariantCulture);
-                    Page.SetFocus("txtCategoryName");
+                    lblCategoryMessage.Visible = false;
+                    Page.SetFocus(txtCategoryName);
                 }
 
                 return;
@@ -179,7 +188,7 @@ namespace NovaShop.Admin
 
                     category.IsActive = !category.IsActive;
                     db.SaveChanges();
-                    SetCategoryMessage(category.IsActive ? "Đã hiện danh mục." : "Đã ẩn danh mục.", true);
+                    SetCategoryMessage(category.IsActive ? "Đã hiện danh mục “" + category.CategoryName + "”." : "Đã ẩn danh mục “" + category.CategoryName + "”.", true);
                 }
 
                 BindCategories();
@@ -199,19 +208,20 @@ namespace NovaShop.Admin
 
                     if (db.Products.Any(p => p.CategoryID == categoryId))
                     {
-                        SetCategoryMessage("Không xóa danh mục đang có sản phẩm. Hãy chuyển sản phẩm sang danh mục khác hoặc ẩn danh mục.", false);
+                        SetCategoryMessage("Không thể xóa danh mục đang có sản phẩm. Hãy chuyển sản phẩm sang danh mục khác hoặc ẩn danh mục.", false);
                         return;
                     }
 
                     if (db.Categories.Any(c => c.ParentID == categoryId))
                     {
-                        SetCategoryMessage("Không xóa danh mục đang là danh mục cha. Hãy xử lý danh mục con trước.", false);
+                        SetCategoryMessage("Không thể xóa danh mục đang chứa danh mục con. Hãy xử lý danh mục con trước.", false);
                         return;
                     }
 
+                    string deletedName = category.CategoryName;
                     db.Categories.Remove(category);
                     db.SaveChanges();
-                    SetCategoryMessage("Đã xóa danh mục.", true);
+                    SetCategoryMessage("Đã xóa danh mục “" + deletedName + "”.", true);
                 }
 
                 BindCategories();
@@ -224,10 +234,8 @@ namespace NovaShop.Admin
             using (var db = new ShopDbContext())
             {
                 var categories = db.Categories
-                    .Include(c => c.Products)
                     .OrderBy(c => c.DisplayOrder)
                     .ThenBy(c => c.CategoryName)
-                    .ToList()
                     .Select(c => new CategoryListItem
                     {
                         CategoryID = c.CategoryID,
@@ -235,7 +243,7 @@ namespace NovaShop.Admin
                         Slug = c.Slug,
                         DisplayOrder = c.DisplayOrder,
                         IsActive = c.IsActive,
-                        ProductCount = c.Products == null ? 0 : c.Products.Count
+                        ProductCount = c.Products.Count
                     })
                     .ToList();
 
@@ -260,8 +268,11 @@ namespace NovaShop.Admin
 
         private void SetCategoryMessage(string message, bool success)
         {
-            lblCategoryMessage.Text = message;
-            lblCategoryMessage.CssClass = success ? "mt-4 block text-sm font-medium text-green-800" : "mt-4 block text-sm font-medium text-red-700";
+            lblCategoryMessage.Visible = true;
+            lblCategoryMessage.Text = HttpUtility.HtmlEncode(message ?? string.Empty);
+            lblCategoryMessage.CssClass = success
+                ? "mt-4 block border border-green-200 bg-green-50 p-3 text-sm font-medium text-green-900"
+                : "mt-4 block border border-red-200 bg-red-50 p-3 text-sm font-medium text-red-800";
         }
 
         private string EnsureUniqueSlug(ShopDbContext db, string slug, int categoryId)
