@@ -1,5 +1,5 @@
 window.NovaStore = (function () {
-  const KEY = "novashop_tracker_todos_v3";
+  const KEY = "novashop_tracker_todos_v4";
 
   function load() {
     try {
@@ -30,7 +30,7 @@ window.NovaStore = (function () {
     add(text, owner) {
       const clean = text.trim();
       if (!clean) return;
-      todos = [{ id: "t" + Date.now(), text: clean, owner: owner || "TV1", done: false }, ...todos];
+      todos = [{ id: "t" + Date.now(), text: clean, owner: owner || "Khoa", done: false }, ...todos];
       save();
     },
     remove(id) {
