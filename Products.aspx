@@ -80,6 +80,11 @@
                 </label>
             </div>
 
+            <div class="md:col-span-12 flex flex-wrap items-center gap-2 pt-1">
+                <span class="text-xs uppercase tracking-wider font-medium text-neutral-500 mr-1">Chọn nhanh giá:</span>
+                <asp:Literal ID="litQuickPriceLinks" runat="server"></asp:Literal>
+            </div>
+
             <div class="md:col-span-12">
                 <asp:Literal ID="litActiveFilters" runat="server"></asp:Literal>
             </div>

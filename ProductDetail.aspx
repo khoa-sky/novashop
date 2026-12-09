@@ -102,9 +102,15 @@
 
                             <!-- CHỌN SIZE -->
                             <div class="mt-5">
-                                <div class="flex items-center justify-between text-xs uppercase tracking-wider font-medium text-neutral-600 mb-2.5">
+                                <div class="flex flex-wrap items-center justify-between gap-2 text-xs uppercase tracking-wider font-medium text-neutral-600 mb-2.5">
                                     <span>Kích cỡ: <strong id="novaSelectedSizeName" class="text-neutral-900 font-semibold"><%= HttpUtility.HtmlEncode(SelectedSizeName) %></strong></span>
-                                    <span class="text-[11px] normal-case tracking-normal text-neutral-500">SKU: <span id="novaSelectedSku" class="nova-tabular text-neutral-700"><%= HttpUtility.HtmlEncode(SelectedSku) %></span></span>
+                                    <div class="flex items-center gap-3">
+                                        <span class="text-[11px] normal-case tracking-normal text-neutral-500">SKU: <span id="novaSelectedSku" class="nova-tabular text-neutral-700"><%= HttpUtility.HtmlEncode(SelectedSku) %></span></span>
+                                        <button type="button" id="novaSizeGuideOpen"
+                                            class="nova-focus text-xs normal-case tracking-normal font-medium text-neutral-700 underline underline-offset-4 hover:text-neutral-900 cursor-pointer transition-colors">
+                                            Hướng dẫn chọn size
+                                        </button>
+                                    </div>
                                 </div>
                                 <div id="novaSizeList" class="flex flex-wrap gap-2" role="group" aria-label="Chọn kích cỡ"></div>
                             </div>
@@ -226,5 +232,73 @@
 
         </div>
     </asp:Panel>
+
+    <!-- MODAL HƯỚNG DẪN CHỌN SIZE -->
+    <div id="novaSizeGuideModal" class="nova-modal-backdrop fixed inset-0 z-[70] hidden items-center justify-center bg-black/60 p-4"
+        role="dialog" aria-modal="true" aria-labelledby="novaSizeGuideTitle" hidden="hidden">
+        <div class="absolute inset-0" data-size-guide-close="1" aria-hidden="true"></div>
+        <div class="relative z-10 w-full max-w-xl bg-white border border-neutral-200 p-6 sm:p-7 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-start justify-between gap-4 border-b border-neutral-200 pb-4">
+                <div>
+                    <p class="text-[11px] uppercase tracking-[0.18em] text-neutral-500">NOVA.VN · Form chuẩn người Việt</p>
+                    <h2 id="novaSizeGuideTitle" class="font-serif text-2xl text-neutral-900 mt-1">Hướng dẫn chọn size</h2>
+                </div>
+                <button type="button" id="novaSizeGuideClose" data-size-guide-close="1" aria-label="Đóng hướng dẫn chọn size"
+                    class="nova-focus w-9 h-9 flex items-center justify-center border border-neutral-200 text-neutral-700 hover:border-neutral-900 hover:text-neutral-900 cursor-pointer text-lg leading-none transition-colors">
+                    &times;
+                </button>
+            </div>
+
+            <div class="mt-5 overflow-x-auto">
+                <table class="w-full text-left text-sm border-collapse">
+                    <caption class="sr-only">Bảng thông số chiều cao, cân nặng, rộng vai và dài áo theo size S, M, L, XL</caption>
+                    <thead class="bg-neutral-50 text-xs uppercase tracking-wider text-neutral-500">
+                        <tr>
+                            <th scope="col" class="border border-neutral-200 px-3.5 py-2.5">Size</th>
+                            <th scope="col" class="border border-neutral-200 px-3.5 py-2.5">Chiều cao</th>
+                            <th scope="col" class="border border-neutral-200 px-3.5 py-2.5">Cân nặng</th>
+                            <th scope="col" class="border border-neutral-200 px-3.5 py-2.5 text-right">Rộng vai</th>
+                            <th scope="col" class="border border-neutral-200 px-3.5 py-2.5 text-right">Dài áo</th>
+                        </tr>
+                    </thead>
+                    <tbody class="nova-tabular">
+                        <tr>
+                            <td class="border border-neutral-200 px-3.5 py-2.5 font-semibold text-neutral-900">S</td>
+                            <td class="border border-neutral-200 px-3.5 py-2.5 text-neutral-700">1m55 – 1m64</td>
+                            <td class="border border-neutral-200 px-3.5 py-2.5 text-neutral-700">48 – 56 kg</td>
+                            <td class="border border-neutral-200 px-3.5 py-2.5 text-right text-neutral-700">43 cm</td>
+                            <td class="border border-neutral-200 px-3.5 py-2.5 text-right text-neutral-700">66 cm</td>
+                        </tr>
+                        <tr class="bg-neutral-50/50">
+                            <td class="border border-neutral-200 px-3.5 py-2.5 font-semibold text-neutral-900">M</td>
+                            <td class="border border-neutral-200 px-3.5 py-2.5 text-neutral-700">1m65 – 1m72</td>
+                            <td class="border border-neutral-200 px-3.5 py-2.5 text-neutral-700">57 – 65 kg</td>
+                            <td class="border border-neutral-200 px-3.5 py-2.5 text-right text-neutral-700">45 cm</td>
+                            <td class="border border-neutral-200 px-3.5 py-2.5 text-right text-neutral-700">68 cm</td>
+                        </tr>
+                        <tr>
+                            <td class="border border-neutral-200 px-3.5 py-2.5 font-semibold text-neutral-900">L</td>
+                            <td class="border border-neutral-200 px-3.5 py-2.5 text-neutral-700">1m72 – 1m78</td>
+                            <td class="border border-neutral-200 px-3.5 py-2.5 text-neutral-700">66 – 74 kg</td>
+                            <td class="border border-neutral-200 px-3.5 py-2.5 text-right text-neutral-700">47 cm</td>
+                            <td class="border border-neutral-200 px-3.5 py-2.5 text-right text-neutral-700">70 cm</td>
+                        </tr>
+                        <tr class="bg-neutral-50/50">
+                            <td class="border border-neutral-200 px-3.5 py-2.5 font-semibold text-neutral-900">XL</td>
+                            <td class="border border-neutral-200 px-3.5 py-2.5 text-neutral-700">1m78 – 1m85</td>
+                            <td class="border border-neutral-200 px-3.5 py-2.5 text-neutral-700">75 – 84 kg</td>
+                            <td class="border border-neutral-200 px-3.5 py-2.5 text-right text-neutral-700">49 cm</td>
+                            <td class="border border-neutral-200 px-3.5 py-2.5 text-right text-neutral-700">72 cm</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-4 bg-neutral-50 border border-neutral-200 p-3.5 text-xs text-neutral-600 leading-relaxed space-y-1">
+                <p><strong class="text-neutral-900">Mẹo chọn form:</strong> Nếu bạn thích mặc vừa vặn gọn gàng, chọn đúng size theo cân nặng; nếu thích mặc rộng thoải mái (oversize), tăng thêm 1 size.</p>
+                <p>Số đo có thể chênh lệch ±1–2 cm tùy chất liệu vải. NOVA.VN hỗ trợ đổi size trong 7 ngày.</p>
+            </div>
+        </div>
+    </div>
 
 </asp:Content>

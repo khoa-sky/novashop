@@ -24,6 +24,7 @@ namespace NovaShop
         protected global::System.Web.UI.WebControls.CheckBox chkSale;
         protected global::System.Web.UI.WebControls.Button btnFilter;
         protected global::System.Web.UI.WebControls.LinkButton btnClear;
+        protected global::System.Web.UI.WebControls.Literal litQuickPriceLinks;
         protected global::System.Web.UI.WebControls.Literal litActiveFilters;
         protected global::System.Web.UI.WebControls.Panel pnlEmpty;
         protected global::System.Web.UI.WebControls.Repeater rptProducts;
@@ -137,7 +138,79 @@ namespace NovaShop
                 || _maxPrice.HasValue;
 
             btnClear.Visible = hasActiveFilter;
+            BuildQuickPriceLinks();
             BuildActiveFilterBadges();
+        }
+
+        private void BuildQuickPriceLinks()
+        {
+            var sb = new StringBuilder();
+            sb.Append(QuickPriceLink(
+                "Tất cả mức giá",
+                null,
+                null,
+                !_minPrice.HasValue && !_maxPrice.HasValue));
+            sb.Append(QuickPriceLink(
+                "Dưới 300k",
+                null,
+                300000m,
+                !_minPrice.HasValue && _maxPrice.HasValue && _maxPrice.Value == 300000m));
+            sb.Append(QuickPriceLink(
+                "300k – 500k",
+                300000m,
+                500000m,
+                _minPrice.HasValue && _minPrice.Value == 300000m && _maxPrice.HasValue && _maxPrice.Value == 500000m));
+            sb.Append(QuickPriceLink(
+                "Trên 500k",
+                500000m,
+                null,
+                _minPrice.HasValue && _minPrice.Value == 500000m && !_maxPrice.HasValue));
+
+            litQuickPriceLinks.Text = sb.ToString();
+        }
+
+        private string QuickPriceLink(string label, decimal? minPrice, decimal? maxPrice, bool isActive)
+        {
+            string url = HttpUtility.HtmlAttributeEncode(BuildPriceRangeUrl(minPrice, maxPrice));
+            string cls = isActive
+                ? "nova-focus inline-flex items-center px-3 py-1.5 text-xs font-semibold border border-neutral-900 bg-neutral-900 text-white transition-colors"
+                : "nova-focus inline-flex items-center px-3 py-1.5 text-xs font-medium border border-neutral-300 bg-white text-neutral-700 hover:border-neutral-900 hover:text-neutral-900 transition-colors";
+            string currentAttr = isActive ? " aria-current=\"true\"" : string.Empty;
+
+            return "<a href=\"" + url + "\" class=\"" + cls + "\"" + currentAttr + ">" + HttpUtility.HtmlEncode(label) + "</a>";
+        }
+
+        private string BuildPriceRangeUrl(decimal? minPrice, decimal? maxPrice)
+        {
+            var qs = new List<string>();
+
+            if (_categoryId.HasValue)
+            {
+                qs.Add("cat=" + _categoryId.Value.ToString(CultureInfo.InvariantCulture));
+            }
+            if (_onlySale)
+            {
+                qs.Add("sale=1");
+            }
+            if (!string.IsNullOrEmpty(_keyword))
+            {
+                qs.Add("kw=" + HttpUtility.UrlEncode(_keyword));
+            }
+            if (minPrice.HasValue && minPrice.Value > 0)
+            {
+                qs.Add("min=" + minPrice.Value.ToString("0", CultureInfo.InvariantCulture));
+            }
+            if (maxPrice.HasValue && maxPrice.Value > 0)
+            {
+                qs.Add("max=" + maxPrice.Value.ToString("0", CultureInfo.InvariantCulture));
+            }
+            if (_sortBy != "newest")
+            {
+                qs.Add("sort=" + _sortBy);
+            }
+
+            string baseUrl = ResolveUrl("~/Products.aspx");
+            return baseUrl + (qs.Count > 0 ? "?" + string.Join("&", qs) : string.Empty);
         }
 
         private void BuildActiveFilterBadges()

@@ -367,10 +367,82 @@
         syncSelectionUI();
     }
 
+    function initSizeGuideModal() {
+        var openBtn = document.getElementById("novaSizeGuideOpen");
+        var modal = document.getElementById("novaSizeGuideModal");
+        var closeBtn = document.getElementById("novaSizeGuideClose");
+        if (!openBtn || !modal) {
+            return;
+        }
+
+        function openModal() {
+            modal.hidden = false;
+            modal.classList.remove("hidden");
+            modal.classList.add("is-open");
+            document.body.style.overflow = "hidden";
+            if (closeBtn) {
+                closeBtn.focus();
+            }
+        }
+
+        function closeModal() {
+            modal.hidden = true;
+            modal.classList.add("hidden");
+            modal.classList.remove("is-open");
+            document.body.style.overflow = "";
+            openBtn.focus();
+        }
+
+        openBtn.addEventListener("click", openModal);
+
+        var closers = modal.querySelectorAll("[data-size-guide-close]");
+        for (var i = 0; i < closers.length; i++) {
+            closers[i].addEventListener("click", closeModal);
+        }
+
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape" && !modal.hidden) {
+                closeModal();
+            }
+        });
+    }
+
+    function initBackToTop() {
+        if (!document.body) {
+            return;
+        }
+
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nova-back-to-top nova-focus";
+        btn.setAttribute("aria-label", "Lên đầu trang");
+        btn.setAttribute("title", "Lên đầu trang");
+        btn.innerHTML =
+            "<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>" +
+            "<path d='M18 15l-6-6-6 6'/></svg>";
+
+        document.body.appendChild(btn);
+
+        function onScroll() {
+            var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+            btn.classList.toggle("is-visible", y > 400);
+        }
+
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+
+        btn.addEventListener("click", function () {
+            var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+        });
+    }
+
     document.addEventListener("DOMContentLoaded", function () {
         initImageFallbacks();
         initSearchEnterTrigger();
         initGallerySwitcher();
         initVariantSelector();
+        initSizeGuideModal();
+        initBackToTop();
     });
 })();
