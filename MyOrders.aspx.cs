@@ -1,5 +1,8 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
+using System.Text;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
@@ -11,9 +14,13 @@ namespace NovaShop
     public partial class MyOrders : Page
     {
         protected global::System.Web.UI.WebControls.Literal litOrderSummary;
+        protected global::System.Web.UI.WebControls.Literal litStatusTabs;
         protected global::System.Web.UI.WebControls.Panel pnlFeedback;
         protected global::System.Web.UI.WebControls.Label lblMessage;
         protected global::System.Web.UI.WebControls.Panel pnlEmptyOrders;
+        protected global::System.Web.UI.WebControls.Literal litEmptyTitle;
+        protected global::System.Web.UI.WebControls.Literal litEmptyDesc;
+        protected global::System.Web.UI.WebControls.HyperLink lnkEmptyAction;
         protected global::System.Web.UI.WebControls.Repeater rptOrders;
 
         private static readonly CultureInfo VietnameseCulture = CultureInfo.GetCultureInfo("vi-VN");
@@ -39,20 +46,106 @@ namespace NovaShop
 
         private void BindOrders(User user)
         {
-            var orders = OrderService.GetOrdersByUser(user.UserID);
-            bool hasOrders = orders != null && orders.Count > 0;
+            var allOrders = OrderService.GetOrdersByUser(user.UserID) ?? new List<Order>();
+            string activeStatus = GetSelectedStatus();
 
-            pnlEmptyOrders.Visible = !hasOrders;
-            rptOrders.Visible = hasOrders;
-            rptOrders.DataSource = orders;
+            BuildStatusTabs(allOrders, activeStatus);
+
+            var filteredOrders = string.IsNullOrEmpty(activeStatus)
+                ? allOrders
+                : allOrders.Where(o => string.Equals(o.OrderStatus, activeStatus, StringComparison.OrdinalIgnoreCase)).ToList();
+
+            bool hasFiltered = filteredOrders.Count > 0;
+            pnlEmptyOrders.Visible = !hasFiltered;
+            rptOrders.Visible = hasFiltered;
+            rptOrders.DataSource = filteredOrders;
             rptOrders.DataBind();
 
-            int count = hasOrders ? orders.Count : 0;
+            if (!hasFiltered)
+            {
+                if (allOrders.Count == 0)
+                {
+                    litEmptyTitle.Text = "Bạn chưa có đơn hàng nào";
+                    litEmptyDesc.Text = "Hãy khám phá bộ sưu tập mới nhất của NOVA.VN và đặt đơn hàng đầu tiên của bạn.";
+                    lnkEmptyAction.Text = "Khám phá sản phẩm";
+                    lnkEmptyAction.NavigateUrl = "~/Products.aspx";
+                }
+                else
+                {
+                    litEmptyTitle.Text = "Không có đơn hàng ở trạng thái này";
+                    litEmptyDesc.Text = "Bạn hiện chưa có đơn nào thuộc mục “" + HttpUtility.HtmlEncode(GetStatusLabel(activeStatus)) + "”.";
+                    lnkEmptyAction.Text = "Xem tất cả đơn hàng";
+                    lnkEmptyAction.NavigateUrl = "~/MyOrders.aspx";
+                }
+            }
+
             litOrderSummary.Text = string.Format(
                 VietnameseCulture,
                 "Xin chào {0} — bạn hiện có {1:N0} đơn hàng.",
                 HttpUtility.HtmlEncode(user.FullName ?? string.Empty),
-                count);
+                allOrders.Count);
+        }
+
+        private void BuildStatusTabs(List<Order> allOrders, string activeStatus)
+        {
+            int countAll = allOrders.Count;
+            int countPending = allOrders.Count(o => string.Equals(o.OrderStatus, "Pending", StringComparison.OrdinalIgnoreCase));
+            int countShipping = allOrders.Count(o => string.Equals(o.OrderStatus, "Shipping", StringComparison.OrdinalIgnoreCase));
+            int countCompleted = allOrders.Count(o => string.Equals(o.OrderStatus, "Completed", StringComparison.OrdinalIgnoreCase));
+            int countCancelled = allOrders.Count(o => string.Equals(o.OrderStatus, "Cancelled", StringComparison.OrdinalIgnoreCase));
+
+            var sb = new StringBuilder();
+            sb.Append(RenderStatusTab(string.Empty, "Tất cả", countAll, string.IsNullOrEmpty(activeStatus)));
+            sb.Append(RenderStatusTab("Pending", "Chờ xử lý", countPending, string.Equals(activeStatus, "Pending", StringComparison.OrdinalIgnoreCase)));
+            sb.Append(RenderStatusTab("Shipping", "Đang giao", countShipping, string.Equals(activeStatus, "Shipping", StringComparison.OrdinalIgnoreCase)));
+            sb.Append(RenderStatusTab("Completed", "Hoàn thành", countCompleted, string.Equals(activeStatus, "Completed", StringComparison.OrdinalIgnoreCase)));
+            sb.Append(RenderStatusTab("Cancelled", "Đã hủy", countCancelled, string.Equals(activeStatus, "Cancelled", StringComparison.OrdinalIgnoreCase)));
+
+            litStatusTabs.Text = sb.ToString();
+        }
+
+        private string RenderStatusTab(string statusCode, string label, int count, bool isActive)
+        {
+            string url = string.IsNullOrEmpty(statusCode)
+                ? ResolveUrl("~/MyOrders.aspx")
+                : ResolveUrl("~/MyOrders.aspx?status=" + HttpUtility.UrlEncode(statusCode));
+
+            string cls = isActive
+                ? "inline-flex items-center gap-1.5 border-b-2 border-neutral-900 pb-3 text-xs uppercase tracking-wider font-semibold text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900"
+                : "inline-flex items-center gap-1.5 border-b-2 border-transparent pb-3 text-xs uppercase tracking-wider font-medium text-neutral-500 hover:text-neutral-900 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900";
+
+            string badgeCls = isActive
+                ? "inline-flex items-center justify-center rounded-full bg-neutral-900 px-1.5 min-w-[20px] h-5 text-[10px] font-semibold text-white tabular-nums"
+                : "inline-flex items-center justify-center rounded-full bg-neutral-100 px-1.5 min-w-[20px] h-5 text-[10px] font-medium text-neutral-600 tabular-nums";
+
+            string currentAttr = isActive ? " aria-current=\"page\"" : string.Empty;
+
+            return "<a href=\"" + HttpUtility.HtmlAttributeEncode(url) + "\" class=\"" + cls + "\"" + currentAttr + ">" +
+                   "<span>" + HttpUtility.HtmlEncode(label) + "</span>" +
+                   "<span class=\"" + badgeCls + "\">" + count.ToString("N0", VietnameseCulture) + "</span>" +
+                   "</a>";
+        }
+
+        private string GetSelectedStatus()
+        {
+            string raw = (Request.QueryString["status"] ?? string.Empty).Trim();
+            if (string.Equals(raw, "Pending", StringComparison.OrdinalIgnoreCase)) return "Pending";
+            if (string.Equals(raw, "Shipping", StringComparison.OrdinalIgnoreCase)) return "Shipping";
+            if (string.Equals(raw, "Completed", StringComparison.OrdinalIgnoreCase)) return "Completed";
+            if (string.Equals(raw, "Cancelled", StringComparison.OrdinalIgnoreCase)) return "Cancelled";
+            return string.Empty;
+        }
+
+        private static string GetStatusLabel(string status)
+        {
+            switch (status)
+            {
+                case "Pending": return "Chờ xử lý";
+                case "Shipping": return "Đang giao";
+                case "Completed": return "Hoàn thành";
+                case "Cancelled": return "Đã hủy";
+                default: return "Tất cả";
+            }
         }
 
         protected void rptOrders_ItemDataBound(object sender, RepeaterItemEventArgs e)

@@ -15,21 +15,24 @@
             </a>
         </header>
 
+        <!-- THANH TAB LỌC TRẠNG THÁI ĐƠN HÀNG -->
+        <nav aria-label="Lọc đơn hàng theo trạng thái" class="mb-6 border-b border-neutral-200 flex items-center gap-6 overflow-x-auto whitespace-nowrap">
+            <asp:Literal ID="litStatusTabs" runat="server" />
+        </nav>
+
         <!-- THÔNG BÁO KẾT QUẢ HỦY ĐƠN -->
         <asp:Panel ID="pnlFeedback" runat="server" Visible="false" aria-live="polite" CssClass="mb-6 border px-4 py-3.5 text-sm">
             <asp:Label ID="lblMessage" runat="server" />
         </asp:Panel>
 
-        <!-- TRẠNG THÁI CHƯA CÓ ĐƠN HÀNG -->
+        <!-- TRẠNG THÁI TRỐNG -->
         <asp:Panel ID="pnlEmptyOrders" runat="server" Visible="false" CssClass="border border-dashed border-neutral-300 bg-neutral-50/60 py-16 px-6 text-center">
-            <p class="font-serif text-2xl text-neutral-900">Bạn chưa có đơn hàng nào</p>
-            <p class="text-sm text-neutral-600 mt-2 max-w-md mx-auto">
-                Hãy khám phá bộ sưu tập mới nhất của NOVA.VN và đặt đơn hàng đầu tiên của bạn.
-            </p>
-            <a href="<%: ResolveUrl("~/Products.aspx") %>"
-                class="inline-block mt-6 bg-neutral-900 text-white hover:bg-neutral-800 px-6 py-3 text-xs font-semibold uppercase tracking-widest transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2">
+            <p class="font-serif text-2xl text-neutral-900"><asp:Literal ID="litEmptyTitle" runat="server" /></p>
+            <p class="text-sm text-neutral-600 mt-2 max-w-md mx-auto"><asp:Literal ID="litEmptyDesc" runat="server" /></p>
+            <asp:HyperLink ID="lnkEmptyAction" runat="server" NavigateUrl="~/Products.aspx"
+                CssClass="inline-block mt-6 bg-neutral-900 text-white hover:bg-neutral-800 px-6 py-3 text-xs font-semibold uppercase tracking-widest transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2">
                 Khám phá sản phẩm
-            </a>
+            </asp:HyperLink>
         </asp:Panel>
 
         <!-- DANH SÁCH ĐƠN HÀNG -->
