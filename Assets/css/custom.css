@@ -139,6 +139,48 @@ body {
     outline-offset: 2px;
 }
 
+/* Modal Hướng dẫn chọn size */
+.nova-modal-backdrop {
+    overscroll-behavior: contain;
+}
+
+.nova-modal-backdrop.is-open {
+    display: flex;
+}
+
+/* Nút Cuộn lên đầu trang (Back-to-top) */
+.nova-back-to-top {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 45;
+    width: 2.75rem;
+    height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #171717;
+    background-color: #171717;
+    color: #ffffff;
+    cursor: pointer;
+    touch-action: manipulation;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.nova-back-to-top:hover {
+    background-color: #ffffff;
+    color: #171717;
+}
+
+.nova-back-to-top.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
 /* Tôn trọng thiết lập giảm chuyển động của người dùng */
 @media (prefers-reduced-motion: reduce) {
     html {
