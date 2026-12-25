@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data.Entity;
 using NovaShop.Services;
@@ -144,7 +144,7 @@ namespace NovaShop.Models
                 new Product
                 {
                     CategoryID = catAoKhoac.CategoryID,
-                    ProductName = "Áo Khoác Gió Парka Phối Màu Outdoor Trượt Nước",
+                    ProductName = "Áo Khoác Gió Parka Phối Màu Outdoor Trượt Nước",
                     Price = 550000,
                     SalePrice = 440000,
                     Thumbnail = "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80",

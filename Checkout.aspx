@@ -1,4 +1,4 @@
-<%@ Page Title="Thanh toán & Đặt hàng" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Checkout.aspx.cs" Inherits="NovaShop.Checkout" %>
+﻿<%@ Page Title="Thanh toán & Đặt hàng" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Checkout.aspx.cs" Inherits="NovaShop.Checkout" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <h1 class="font-serif text-3xl tracking-wide mb-8">Thanh toán</h1>
@@ -23,7 +23,9 @@
 
         <!-- FORM THANH TOÁN -->
         <asp:Panel ID="pnlCheckout" runat="server">
-            <asp:Panel ID="pnlMessage" runat="server" Visible="false" CssClass="mb-6 border px-4 py-3 text-sm"></asp:Panel>
+            <asp:Panel ID="pnlMessage" runat="server" Visible="false" aria-live="polite" CssClass="mb-6 border px-4 py-3 text-sm">
+                <asp:Literal ID="litMessage" runat="server" />
+            </asp:Panel>
 
             <div class="grid grid-cols-1 lg:grid-cols-5 gap-10">
                 <section class="lg:col-span-3">

@@ -12,7 +12,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8577a27a`
+- Built from commit: `e4d6d242`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -54,16 +54,16 @@
 10. `NovaShop.Models` - 25 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `6. Định hướng Giao diện Tailwind CSS theo mẫu NOVA.VN` --references--> `Categories`  [INFERRED]
-  docs/01_TONG_QUAN_DU_AN.md → Admin/Categories.aspx.cs
-- `A. Điểm nhấn thiết kế CSDL cho Shop Quần Áo` --references--> `ProductVariants`  [INFERRED]
-  docs/01_TONG_QUAN_DU_AN.md → Admin/ProductVariants.aspx.cs
 - `Sơ đồ Tổng quan Tiến độ 8 Giai đoạn` --references--> `ShopDbContext`  [INFERRED]
   docs/02_CAC_GIAI_DOAN_DU_AN.md → Models/ShopDbContext.cs
 - `4. Quy chuẩn Code chung` --references--> `ShopDbContext`  [INFERRED]
   docs/03_PHAN_CONG_VA_QUY_TAC_GIT.md → Models/ShopDbContext.cs
 - `Các bước chạy dự án` --references--> `ShopDbInitializer`  [INFERRED]
   README.md → Models/ShopDbInitializer.cs
+- `6. Định hướng Giao diện Tailwind CSS theo mẫu NOVA.VN` --references--> `Categories`  [INFERRED]
+  docs/01_TONG_QUAN_DU_AN.md → Admin/Categories.aspx.cs
+- `A. Điểm nhấn thiết kế CSDL cho Shop Quần Áo` --references--> `ProductVariants`  [INFERRED]
+  docs/01_TONG_QUAN_DU_AN.md → Admin/ProductVariants.aspx.cs
 
 ## Import Cycles
 - None detected.
@@ -147,7 +147,7 @@ Cohesion: 0.20
 Nodes (9): Category, CategoryID, CategoryName, DisplayOrder, IsActive, ParentCategory, ParentID, Products (+1 more)
 
 ## Knowledge Gaps
-- **133 isolated node(s):** `CategoryID`, `CategoryName`, `Slug`, `DisplayOrder`, `IsActive` (+128 more)
+- **133 isolated node(s):** `VariantID`, `ProductID`, `ProductName`, `Thumbnail`, `ColorName` (+128 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 264 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **11 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -158,7 +158,7 @@ _Questions this graph is uniquely positioned to answer:_
   _High betweenness centrality (0.145) - this node is a cross-community bridge._
 - **Are the 32 inferred relationships involving `ShopDbContext` (e.g. with `Categories.BindCategories()` and `Categories.btnSaveCategory_Click()`) actually correct?**
   _`ShopDbContext` has 32 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `CategoryID`, `CategoryName`, `Slug` to the rest of the system?**
+- **What connects `VariantID`, `ProductID`, `ProductName` to the rest of the system?**
   _133 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Checkout` be split into smaller, more focused modules?**
   _Cohesion score 0.07878787878787878 - nodes in this community are weakly interconnected._

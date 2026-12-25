@@ -1,4 +1,4 @@
-<%@ Page Title="Giỏ hàng" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Cart.aspx.cs" Inherits="NovaShop.Cart" %>
+﻿<%@ Page Title="Giỏ hàng" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Cart.aspx.cs" Inherits="NovaShop.Cart" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div class="flex items-end justify-between border-b border-neutral-200 pb-4 mb-8">
@@ -6,7 +6,9 @@
             <a href="<%: ResolveUrl("~/Products.aspx") %>" class="text-[11px] uppercase tracking-widest font-medium text-neutral-500 hover:text-neutral-900 transition">Tiếp tục mua sắm</a>
         </div>
 
-        <asp:Panel ID="pnlMessage" runat="server" Visible="false" CssClass="mb-6 border px-4 py-3 text-sm"></asp:Panel>
+        <asp:Panel ID="pnlMessage" runat="server" Visible="false" aria-live="polite" CssClass="mb-6 border px-4 py-3 text-sm">
+            <asp:Literal ID="litMessage" runat="server" />
+        </asp:Panel>
 
         <!-- GIỎ HÀNG TRỐNG -->
         <asp:Panel ID="pnlEmpty" runat="server" Visible="false">
