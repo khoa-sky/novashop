@@ -50,6 +50,74 @@
             </div>
         </section>
 
+        <section aria-labelledby="chartsHeading" class="mb-8">
+            <h2 id="chartsHeading" class="sr-only">Biểu đồ trực quan</h2>
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                <!-- BIỂU ĐỒ 1: DOANH THU THEO DANH MỤC -->
+                <article class="border border-neutral-200 bg-white p-5">
+                    <div class="flex items-start justify-between gap-3 border-b border-neutral-200 pb-4">
+                        <div>
+                            <h3 class="text-base font-semibold text-neutral-950">Doanh thu theo danh mục</h3>
+                            <p class="mt-0.5 text-xs text-neutral-500">Top danh mục đóng góp doanh thu (tính trên đơn Hoàn thành).</p>
+                        </div>
+                        <span class="shrink-0 border border-neutral-200 bg-neutral-50 px-2 py-0.5 text-[11px] font-medium uppercase tracking-wider text-neutral-600">Completed</span>
+                    </div>
+                    <div class="mt-5 space-y-4">
+                        <asp:Repeater ID="rptCategoryRevenue" runat="server">
+                            <ItemTemplate>
+                                <div>
+                                    <div class="flex items-baseline justify-between gap-3 text-sm">
+                                        <span class="font-medium text-neutral-900 truncate"><%# Encode(Eval("CategoryName")) %></span>
+                                        <span class="shrink-0 font-semibold tabular-nums text-neutral-950">
+                                            <%# FormatMoney(Eval("Revenue")) %>
+                                            <span class="ml-1 text-xs font-normal text-neutral-500">(<%# Eval("SharePercent") %>%)</span>
+                                        </span>
+                                    </div>
+                                    <div class="mt-1.5 h-2.5 w-full overflow-hidden bg-neutral-100" role="progressbar" aria-valuenow="<%# Eval("SharePercent") %>" aria-valuemin="0" aria-valuemax="100" aria-label="<%# Encode(Eval("CategoryName")) %>">
+                                        <div class="h-full bg-neutral-900" style="width:<%# Eval("BarWidthPercent") %>%"></div>
+                                    </div>
+                                </div>
+                            </ItemTemplate>
+                        </asp:Repeater>
+                    </div>
+                    <asp:Panel ID="pnlEmptyCategoryRevenue" runat="server" Visible="false" CssClass="mt-4 border border-dashed border-neutral-200 bg-neutral-50/60 p-6 text-center text-sm text-neutral-500">
+                        Chưa có dữ liệu doanh thu từ đơn hàng hoàn thành.
+                    </asp:Panel>
+                </article>
+
+                <!-- BIỂU ĐỒ 2: PHÂN BỔ TRẠNG THÁI ĐƠN HÀNG -->
+                <article class="border border-neutral-200 bg-white p-5">
+                    <div class="flex items-start justify-between gap-3 border-b border-neutral-200 pb-4">
+                        <div>
+                            <h3 class="text-base font-semibold text-neutral-950">Phân bổ trạng thái đơn hàng</h3>
+                            <p class="mt-0.5 text-xs text-neutral-500">Tổng <span class="font-semibold tabular-nums text-neutral-800"><asp:Literal ID="litOrderStatusTotal" runat="server" /></span> đơn hàng — bấm từng dòng để lọc nhanh.</p>
+                        </div>
+                        <a href="<%: ResolveUrl("~/Admin/Orders.aspx") %>" class="shrink-0 text-xs font-medium text-neutral-600 underline-offset-2 hover:text-neutral-950 hover:underline">Tất cả đơn</a>
+                    </div>
+                    <div class="mt-5 space-y-4">
+                        <asp:Repeater ID="rptOrderStatusChart" runat="server">
+                            <ItemTemplate>
+                                <a href="<%# Eval("FilterUrl") %>" class="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2">
+                                    <div class="flex items-center justify-between gap-3 text-sm">
+                                        <span class="flex items-center gap-2">
+                                            <span class="<%# Eval("BadgeCss") %>"><%# Encode(Eval("StatusLabel")) %></span>
+                                        </span>
+                                        <span class="font-semibold tabular-nums text-neutral-950 group-hover:underline">
+                                            <%# Eval("CountText") %> đơn
+                                            <span class="ml-1 text-xs font-normal text-neutral-500">(<%# Eval("Percent") %>%)</span>
+                                        </span>
+                                    </div>
+                                    <div class="mt-1.5 h-2.5 w-full overflow-hidden bg-neutral-100" role="progressbar" aria-valuenow="<%# Eval("Percent") %>" aria-valuemin="0" aria-valuemax="100" aria-label="<%# Encode(Eval("StatusLabel")) %>">
+                                        <div class="h-full <%# Eval("BarCss") %>" style="width:<%# Eval("BarWidthPercent") %>%"></div>
+                                    </div>
+                                </a>
+                            </ItemTemplate>
+                        </asp:Repeater>
+                    </div>
+                </article>
+            </div>
+        </section>
+
         <section aria-labelledby="lowStockHeading" class="mb-8 border border-neutral-200 bg-white">
             <div class="flex flex-col gap-3 border-b border-neutral-200 p-5 sm:flex-row sm:items-center sm:justify-between">
                 <div>
