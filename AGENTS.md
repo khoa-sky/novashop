@@ -25,7 +25,7 @@ Khi thành viên trong nhóm yêu cầu code, chỉnh sửa, thiết kế giao d
 Trước khi sửa bất kỳ file nào hoặc chạy lệnh `git commit`, AI Agent phải kiểm tra `docs/03_PHAN_CONG_VA_QUY_TAC_GIT.md` và `docs/04_HIEN_TRANG_DU_AN.md`:
 
 - **Thành viên 1 — Team Lead (Nhánh `feature/lead-core-checkout`):**
-  - Phụ trách: `Site.Master(.cs)`, `Admin/Admin.Master(.cs)`, `Cart.aspx(.cs)`, `Checkout.aspx(.cs)`, `Services/CartService.cs`, `Services/OrderService.cs`, `Models/*`, `Web.config`, `NovaShop.csproj`, `NovaShop.sln`.
+  - Phụ trách: `Site.Master(.cs)`, `Admin/Admin.Master(.cs)`, `Cart.aspx(.cs)`, `Checkout.aspx(.cs)`, `Services/CartService.cs`, `Services/OrderService.cs`, `Models/*`, `Web.config`, `docker-compose.yml`, `.env.example`, `NovaShop.csproj`, `NovaShop.sln`.
 - **Thành viên 2 — Storefront & Catalog Dev (Nhánh `feature/mem2-storefront-catalog`):**
   - Chỉ sửa: `Default.aspx(.cs)`, `Products.aspx(.cs)`, `ProductDetail.aspx(.cs)`, `Services/CatalogService.cs`, `Assets/css/custom.css`, `Assets/js/main.js`.
 - **Thành viên 3 — Auth & Customer Portal Dev (Nhánh `feature/mem3-auth-myorders`):**
@@ -33,7 +33,7 @@ Trước khi sửa bất kỳ file nào hoặc chạy lệnh `git commit`, AI Ag
 - **Thành viên 4 — Admin Panel & Dashboard Dev (Nhánh `feature/mem4-admin-panel`):**
   - Chỉ sửa: `Admin/Default.aspx(.cs)`, `Admin/Categories.aspx(.cs)`, `Admin/Products.aspx(.cs)`, `Admin/ProductVariants.aspx(.cs)`, `Admin/Orders.aspx(.cs)`.
 
-> **QUY TẮC VÀNG:** Các thành viên 2, 3, 4 **TUYỆT ĐỐI KHÔNG** tự ý sửa `NovaShop.csproj`, `Web.config`, `Models/*`, `Site.Master` hoặc `Admin/Admin.Master` để đảm bảo 0% xung đột (Merge Conflict) khi gộp nhánh vào `master`.
+> **QUY TẮC VÀNG:** Các thành viên 2, 3, 4 **TUYỆT ĐỐI KHÔNG** tự ý sửa `NovaShop.csproj`, `Web.config`, `docker-compose.yml`, `Models/*`, `Site.Master` hoặc `Admin/Admin.Master` để đảm bảo 0% xung đột (Merge Conflict) khi gộp nhánh vào `master`.
 
 ## graphify
 

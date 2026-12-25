@@ -40,7 +40,7 @@
 | **Presentation Layer (UI)** | **ASP.NET Web Forms** (`MasterPage`, `Repeater`, Server Controls) + **Tailwind CSS** | Tách biệt giao diện Khách hàng (`Site.Master`) và Quản trị (`Admin/Admin.Master`). |
 | **Business / Service Layer** | **C# Static Services (`Services/*`)** | Đóng gói toàn bộ logic nghiệp vụ: `AuthService`, `CatalogService`, `CartService`, `OrderService`. |
 | **Data Access Layer (ORM)** | **Entity Framework 6 (`EntityFramework 6.4.4`)** | Truy vấn bằng **LINQ to Entities**, chống SQL Injection 100%, quản lý quan hệ bằng Navigation Properties. |
-| **Database** | **Microsoft SQL Server** (`LocalDB` hoặc `SQLEXPRESS`) | CSDL `NovaShopDB` chuẩn 3NF; có kèm script `Database/InitShopDB.sql` độc lập. |
+| **Database** | **SQL Server 2022 trên Docker** (`127.0.0.1,14333` — có hỗ trợ dự phòng `LocalDB`) | CSDL `NovaShopDB` chuẩn 3NF chạy đồng nhất cho cả 4 thành viên qua `docker-compose.yml`; kèm script `Database/InitShopDB.sql`. |
 | **Bảo mật (Security)** | **SHA-256 Password Hashing** + Session Role Guard | Mật khẩu không bao giờ lưu dạng thô; kiểm tra phân quyền `Admin` tập trung tại `Admin.Master`. |
 
 ---
@@ -97,6 +97,8 @@ erDiagram
 novashop/
 ├── NovaShop.sln                        # File Solution Visual Studio
 ├── NovaShop.csproj                     # File Project ASP.NET Web Forms (.NET 4.7.2)
+├── docker-compose.yml                  # Khởi chạy SQL Server 2022 (cổng 14333) & Web DB GUI (CloudBeaver)
+├── .env.example                        # Mẫu biến môi trường cho Docker SQL Server
 ├── Web.config                          # Cấu hình ConnectionString "ShopDbContext" & EF6
 ├── packages.config                     # Khai báo NuGet package EntityFramework 6.4.4
 ├── Global.asax / Global.asax.cs        # Kích hoạt ShopDbInitializer tự tạo DB & Seed Data
@@ -152,7 +154,7 @@ novashop/
 ### Yêu cầu môi trường
 - **Visual Studio 2019 / 2022** (có cài workload *ASP.NET and web development*).
 - **.NET Framework 4.7.2** Developer Pack.
-- **SQL Server LocalDB** (đi kèm sẵn với Visual Studio) hoặc **SQL Server Express (`.\SQLEXPRESS`)**.
+- **Docker Desktop** (khuyên dùng để chạy SQL Server 2022 đồng nhất cho cả nhóm; hoặc dùng dự phòng **SQL Server LocalDB** đi kèm Visual Studio).
 
 ### Các bước chạy dự án
 1. **Clone repository về máy:**
@@ -160,13 +162,40 @@ novashop/
    git clone https://github.com/khoa-sky/novashop.git
    cd novashop
    ```
-2. **Mở Solution:** Mở file `NovaShop.sln` bằng Visual Studio.
-3. **Khôi phục gói NuGet (`EntityFramework 6.4.4`):**
-   - Trong Visual Studio, chuột phải vào Solution `NovaShop` → chọn **Restore NuGet Packages** (hoặc bấm `Ctrl + Shift + B` để Build, Visual Studio sẽ tự tải gói `EntityFramework.6.4.4`).
+2. **Khởi động Database SQL Server bằng Docker (1 lệnh duy nhất):**
+   ```bash
+   docker compose up -d
+   ```
+   - Container `novashop-mssql` (SQL Server 2022) sẽ chạy ở cổng **`14333`** (tránh xung đột với cổng `1433` của SQL Server cài sẵn trên máy Windows) và lưu dữ liệu bền vững vào Docker Volume `novashop_mssql_data`.
+   - *(Tùy chọn)* Nếu máy bạn chưa cài SSMS / DBeaver và muốn xem/sửa bảng trực tiếp trên trình duyệt tại `http://localhost:8978`, chạy lệnh:
+     ```bash
+     docker compose --profile gui up -d
+     ```
+3. **Mở Solution & Khôi phục gói NuGet (`EntityFramework 6.4.4`):**
+   - Mở file `NovaShop.sln` bằng Visual Studio.
+   - Chuột phải vào Solution `NovaShop` → chọn **Restore NuGet Packages** (hoặc bấm `Ctrl + Shift + B` để Build).
 4. **Chạy dự án (`F5` hoặc `Ctrl + F5`):**
-   - Mặc định `Web.config` sử dụng `(localdb)\MSSQLLocalDB` với tên CSDL là `NovaShopDB`.
-   - Khi chạy lần đầu, `ShopDbInitializer` trong `Global.asax.cs` sẽ **tự động tạo CSDL `NovaShopDB` và nạp sẵn 20 sản phẩm + 240 biến thể + tài khoản mẫu**.
-   - *(Tùy chọn)* Nếu máy bạn dùng `.\SQLEXPRESS`, bạn có thể chạy file `Database/InitShopDB.sql` trong SSMS hoặc đổi `Data Source=.\SQLEXPRESS` trong `Web.config`.
+   - `Web.config` đã được trỏ sẵn vào Docker SQL Server (`127.0.0.1,14333`, database `NovaShopDB`).
+   - Ngay lần chạy đầu tiên, `ShopDbInitializer` trong `Global.asax.cs` sẽ **tự động tạo CSDL `NovaShopDB` trong container Docker và nạp sẵn 20 sản phẩm + 240 biến thể + tài khoản mẫu**.
+   - *(Dự phòng nếu không bật Docker)*: Mở `Web.config`, chuyển comment sang dòng `(localdb)\MSSQLLocalDB`.
+
+### 🔌 Thông tin kết nối Database (SSMS / Azure Data Studio / DBeaver / DataGrip)
+
+Các thành viên có thể mở bất kỳ công cụ quản trị DB nào để xem dữ liệu trực tiếp với thông số:
+
+| Thông số | Giá trị kết nối từ máy Host (SSMS / DBeaver) | Kết nối nội bộ từ CloudBeaver (`localhost:8978`) |
+| :--- | :--- | :--- |
+| **Server / Host** | `127.0.0.1,14333` *(trong DBeaver/DataGrip: Host `127.0.0.1`, Port `14333`)* | Host: `mssql`, Port: `1433` |
+| **Authentication** | SQL Server Authentication | SQL Server Authentication |
+| **Login / User** | `sa` | `sa` |
+| **Password** | `NovaShop@2026` | `NovaShop@2026` |
+| **Database** | `NovaShopDB` | `NovaShopDB` |
+| **Trust Server Certificate** | `True` (Tick chọn *Trust server certificate*) | `True` |
+
+> **Các lệnh Docker hữu ích cho thành viên:**
+> - Xem trạng thái container DB: `docker compose ps`
+> - Tạm dừng DB khi nghỉ code (giữ nguyên dữ liệu): `docker compose stop`
+> - Reset sạch toàn bộ dữ liệu DB về mặc định ban đầu: `docker compose down -v` rồi `docker compose up -d` và bấm `F5` lại web.
 
 ### 🔑 Tài khoản mẫu có sẵn (Seed Data)
 

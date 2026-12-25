@@ -39,3 +39,8 @@ graphify-out/manifest.json
 App_Data/*.mdf
 App_Data/*.ldf
 *.bak
+
+# Local Docker environment overrides
+.env
+.env.local
+!.env.example
