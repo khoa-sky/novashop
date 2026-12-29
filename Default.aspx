@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Trang chủ" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="NovaShop.Default" %>
+﻿<%@ Page Async="true" Title="Trang chủ" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="NovaShop.Default" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
 
     <!-- HERO EDITORIAL -->
@@ -27,11 +27,62 @@
                 </div>
             </div>
             <div class="lg:col-span-6">
-                <div class="relative overflow-hidden bg-neutral-100">
-                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80"
-                        alt="Bộ sưu tập thời trang tối giản NOVA.VN"
-                        width="900" height="1125" fetchpriority="high" data-nova-img="1"
-                        class="w-full aspect-[4/5] object-cover bg-neutral-100" />
+                <div id="novaHeroCarousel" class="nova-hero-carousel group relative overflow-hidden bg-neutral-100" aria-roledescription="carousel" aria-label="Sản phẩm nổi bật NOVA.VN">
+                    <div class="nova-hero-track" data-hero-track="1">
+                        <asp:Repeater ID="rptHeroSlides" runat="server">
+                            <ItemTemplate>
+                                <a href='<%#: ResolveUrl("~/ProductDetail.aspx?id=" + Eval("ProductID")) %>'
+                                    class="nova-hero-slide block relative shrink-0 w-full overflow-hidden bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-neutral-900">
+                                    <img src='<%#: ResolveProductImage(Eval("Thumbnail")) %>'
+                                        alt='<%#: Eval("ProductName") %>'
+                                        width="900" height="1125" data-nova-img="1"
+                                        class="nova-hero-img w-full aspect-[4/5] object-cover bg-neutral-100" />
+                                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent pt-16 pb-10 px-6 text-white">
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/80"><%#: Eval("Category.CategoryName") %></span>
+                                            <asp:PlaceHolder runat="server" Visible='<%# (bool)Eval("HasSale") %>'>
+                                                <span class="bg-red-600 text-white text-[10px] font-semibold px-1.5 py-0.5 leading-none tabular-nums">-<%# Eval("DiscountPercent") %>%</span>
+                                            </asp:PlaceHolder>
+                                        </div>
+                                        <p class="mt-1 font-serif text-lg sm:text-xl leading-snug text-white line-clamp-1"><%#: Eval("ProductName") %></p>
+                                        <div class="mt-1.5 flex items-center justify-between gap-3">
+                                            <div class="flex items-baseline gap-2 tabular-nums">
+                                                <span class="text-sm font-semibold text-white"><%#: string.Format(new System.Globalization.CultureInfo("vi-VN"), "{0:N0}₫", Eval("EffectivePrice")) %></span>
+                                                <asp:PlaceHolder runat="server" Visible='<%# (bool)Eval("HasSale") %>'>
+                                                    <span class="text-xs text-white/65 line-through"><%#: string.Format(new System.Globalization.CultureInfo("vi-VN"), "{0:N0}₫", Eval("Price")) %></span>
+                                                </asp:PlaceHolder>
+                                            </div>
+                                            <span class="text-[11px] uppercase tracking-widest text-white/90 underline underline-offset-4">Xem chi tiết &rarr;</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </ItemTemplate>
+                        </asp:Repeater>
+
+                        <asp:Panel ID="pnlHeroFallback" runat="server" Visible="false" CssClass="nova-hero-slide shrink-0 w-full">
+                            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80"
+                                alt="Bộ sưu tập thời trang tối giản NOVA.VN"
+                                width="900" height="1125" fetchpriority="high" data-nova-img="1"
+                                class="w-full aspect-[4/5] object-cover bg-neutral-100" />
+                        </asp:Panel>
+                    </div>
+
+                    <!-- NÚT CHUYỂN TRÁI / PHẢI TINH TẾ -->
+                    <button type="button" data-hero-prev="1" aria-label="Sản phẩm trước"
+                        class="nova-hero-nav-btn left-3 opacity-0 group-hover:opacity-100 focus:opacity-100">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+                        </svg>
+                    </button>
+                    <button type="button" data-hero-next="1" aria-label="Sản phẩm tiếp theo"
+                        class="nova-hero-nav-btn right-3 opacity-0 group-hover:opacity-100 focus:opacity-100">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+                        </svg>
+                    </button>
+
+                    <!-- THANH CHẤM CHỈ BÁO SLIDE -->
+                    <div data-hero-dots="1" class="nova-hero-dots" aria-label="Chọn sản phẩm hiển thị"></div>
                 </div>
             </div>
         </div>

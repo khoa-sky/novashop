@@ -7,7 +7,7 @@
     <title><%: Page.Title %> - Quản trị NOVA.VN</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -21,31 +21,107 @@
             }
         };
     </script>
+    <style>
+        #formAdmin { background: #f6f6f4; font-variant-numeric: tabular-nums }
+        #adminRail { position: sticky; top: 0; height: 100vh; overflow: auto; width: 224px }
+        #adminNav { display: flex; flex-direction: column; gap: 5px; padding: 24px 14px }
+        #adminNav > a { display: flex; align-items: center; gap: 12px; min-height: 44px; border-radius: 3px }
+        #adminNav > a[aria-current] { background: #fff; color: #161616 }
+        #adminNav svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6 }
+        #adminNav span + span { margin-left: auto }
+        #formAdmin :focus-visible { outline: 2px solid #5285cc; outline-offset: 3px }
+        #formAdmin header { margin-bottom: 22px; padding-bottom: 18px }
+        #formAdmin header h1 { letter-spacing: -.02em; font-size: clamp(26px, 3vw, 36px) }
+        #formAdmin main section { scroll-margin-top: 20px }
+        #formAdmin main :is(h2,h3):not(.sr-only) { font-size: 16px; letter-spacing: -.02em }
+        #formAdmin main :is(input,select,textarea,button) { border-radius: 3px; min-width: 0; max-width: 100% }
+        #formAdmin main :is(input[type=submit],button,a.uppercase) { letter-spacing: .035em; line-height: 1.5; text-transform: none; font-size: 13px }
+        #formAdmin main :is(input[type=text],input[type=number],select,textarea):focus { box-shadow: 0 0 0 1px #222 }
+        #formAdmin main :is(section,article).border:not(.metrics article) { border-color: #dededb; border-radius: 5px }
+        #formAdmin main thead { background: #f4f4f2; color: #535351 }
+        #formAdmin main :is(th,td) { padding: 12px 14px }
+        #formAdmin th { white-space: nowrap; font-size: 11px }
+        #formAdmin tbody tr:hover { background: #faf9f5 }
+        #formAdmin main td input { min-height: 32px }
+        #formAdmin main .grid > * { min-width: 0 }
+        #formAdmin main :is(.mb-8,.mb-6) { margin-bottom: 20px }
+        #formAdmin .metrics { gap: 1px; background: #dededb; border: 1px solid #dededb; border-radius: 5px; overflow: hidden }
+        #formAdmin .metrics article { border: 0; border-radius: 0 }
+        #formAdmin .metrics article:first-child { background: #191919 }
+        #formAdmin .metrics article:first-child p { color: #ccc }
+        #formAdmin .metrics article:first-child p:nth-child(2) { color: white }
+        #formAdmin .metrics .text-2xl { font-size: clamp(18px,2vw,28px); overflow-wrap: anywhere }
+        #formAdmin .metrics a:hover { text-decoration: underline }
+        #formAdmin .nova-order-card > div:first-child { border-left: 3px solid #222 }
+        #formAdmin .nova-order-card summary:hover { text-decoration: underline }
+        #formAdmin [aria-labelledby=lowStockHeading]:has([id$=pnlEmptyLowStock]) .overflow-x-auto { display: none }
+        #formAdmin [aria-labelledby=productListHeading] td:first-child { min-width: 230px }
+        #formAdmin [aria-labelledby=productListHeading] td:last-child { width: 215px; min-width: 180px }
+        #formAdmin [aria-labelledby=productListHeading] td:not(:first-child) { white-space: nowrap }
+        @media (max-width: 1023px) {
+            #adminRail { position: static; width: 100%; height: auto }
+            #adminRail:not(.expanded) > :is(nav,div:last-child) { display: none }
+            #adminNav { padding: 8px 14px }
+            #formAdmin main .overflow-x-auto { overscroll-behavior-x: contain }
+        }
+        @media (max-width: 767px) {
+            #formAdmin .records thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+            #formAdmin .records, #formAdmin .records tbody { display: block }
+            #formAdmin .records tr { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; padding: 16px }
+            #formAdmin .records tr td[data-label] { width: auto; min-width: 0; padding: 0; text-align: left; white-space: normal; overflow-wrap: anywhere }
+            #formAdmin .records td::before { content: attr(data-label); display: block; color: #666; margin-bottom: 4px; font-size: 12px }
+            #formAdmin .records td[data-label="Thao tác"]::before,
+            #formAdmin [aria-labelledby=productListHeading] td:first-child::before { display: none }
+            #formAdmin .records td[data-label="Thao tác"],
+            #formAdmin .records td[data-label="Thời gian"],
+            #formAdmin .records td[data-label="Sản phẩm"],
+            #formAdmin [aria-labelledby=variantListHeading] td:nth-child(5) { grid-column: 1 / -1 }
+            #formAdmin .records td .justify-end { justify-content: flex-start; flex-wrap: wrap }
+            #formAdmin .records td .text-right { text-align: left }
+            #formAdmin .records td[data-label="Thao tác"] :is(a,input) { padding: 9px; min-height: 38px; align-items: center }
+        }
+        @media (max-width: 640px) {
+            #formAdmin .metrics article { padding: 12px }
+            #formAdmin .metrics .uppercase { font-size: 10px; letter-spacing: .04em }
+            #formAdmin main .p-5 { padding: 14px }
+            #formAdmin main header { flex-wrap: wrap }
+            #formAdmin main :is(input[type=submit],button,select) { min-height: 40px }
+        }
+    </style>
     <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
 </head>
 <body class="bg-neutral-100 text-neutral-900">
     <form id="formAdmin" runat="server" class="min-h-screen lg:flex">
         <!-- SIDEBAR ADMIN -->
-        <aside class="w-full lg:w-64 lg:min-h-screen bg-neutral-950 text-neutral-300 flex flex-col">
-            <div class="px-5 py-5 border-b border-neutral-800">
-                <a href="<%: ResolveUrl("~/Admin/Default.aspx") %>" class="font-serif font-bold text-lg tracking-[0.2em] text-white">NOVA<span class="text-neutral-500">.</span>ADMIN</a>
-                <p class="mt-1 text-[10px] uppercase tracking-widest text-neutral-500">Bảng điều khiển</p>
+        <aside id="adminRail" class="lg:shrink-0 bg-neutral-950 text-neutral-300 flex flex-col">
+            <div class="px-5 py-5 border-b border-neutral-800 flex items-center justify-between lg:block">
+                <div>
+                    <a href="<%: ResolveUrl("~/Admin/Default.aspx") %>" class="font-serif font-bold text-lg tracking-[0.2em] text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                        NOVA<span class="text-neutral-500">.</span>ADMIN
+                    </a>
+                    <p class="mt-1 text-[10px] uppercase tracking-widest text-neutral-500">Bảng điều khiển</p>
+                </div>
+
+                <button type="button" id="menuToggle" class="lg:hidden border border-neutral-600 px-3 py-2 text-sm text-white" aria-expanded="false" aria-controls="adminNav">☰ Menu</button>
             </div>
 
-            <nav class="flex-1 p-3 space-y-1 text-sm" aria-label="Điều hướng quản trị">
-                <asp:HyperLink ID="lnkDashboard" runat="server" NavigateUrl="~/Admin/Default.aspx">Tổng quan</asp:HyperLink>
-                <asp:HyperLink ID="lnkCategories" runat="server" NavigateUrl="~/Admin/Categories.aspx">Danh mục</asp:HyperLink>
-                <asp:HyperLink ID="lnkProducts" runat="server" NavigateUrl="~/Admin/Products.aspx">Sản phẩm</asp:HyperLink>
-                <asp:HyperLink ID="lnkVariants" runat="server" NavigateUrl="~/Admin/ProductVariants.aspx">Biến thể Size/Màu</asp:HyperLink>
-                <asp:HyperLink ID="lnkOrders" runat="server" NavigateUrl="~/Admin/Orders.aspx">Đơn hàng</asp:HyperLink>
+            <nav id="adminNav" class="flex-1 text-sm" aria-label="Điều hướng quản trị">
+                <asp:HyperLink ID="lnkDashboard" runat="server" NavigateUrl="~/Admin/Default.aspx"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z" /></svg>Tổng quan</asp:HyperLink>
+                <asp:HyperLink ID="lnkCategories" runat="server" NavigateUrl="~/Admin/Categories.aspx"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h7l2 3h9v12H3z" /></svg>Danh mục</asp:HyperLink>
+                <asp:HyperLink ID="lnkProducts" runat="server" NavigateUrl="~/Admin/Products.aspx"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0 6 0l7 4-3 5-2-1v9H7v-9l-2 1-3-5z" /></svg>Sản phẩm</asp:HyperLink>
+                <asp:HyperLink ID="lnkVariants" runat="server" NavigateUrl="~/Admin/ProductVariants.aspx"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l10 5-10 5L2 8z M2 12l10 5 10-5 M2 16l10 5 10-5" /></svg>Biến thể Size/Màu</asp:HyperLink>
+                <asp:HyperLink ID="lnkOrders" runat="server" NavigateUrl="~/Admin/Orders.aspx"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3z M8 10V6a4 4 0 0 1 8 0v4" /></svg>
+                    <span>Đơn hàng</span>
+                    <asp:Label ID="lblPendingBadge" runat="server" Visible="false" CssClass="inline-flex min-w-[20px] items-center justify-center rounded-full bg-amber-400 px-1.5 h-5 text-[10px] font-bold text-neutral-950 tabular-nums" />
+                </asp:HyperLink>
                 <div class="pt-2 mt-2 border-t border-neutral-800">
-                    <a href="<%: ResolveUrl("~/Default.aspx") %>" class="block px-3 py-2 rounded-md text-neutral-400 hover:bg-neutral-800 hover:text-white transition">Về cửa hàng</a>
+                    <a href="<%: ResolveUrl("~/Default.aspx") %>" class="block px-3 py-2 rounded-md text-neutral-400 hover:bg-neutral-800 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">Về cửa hàng</a>
                 </div>
             </nav>
 
-            <div class="p-3 border-t border-neutral-800 text-sm">
-                <p class="px-2 py-1 text-neutral-500">Xin chào,<br /><span class="text-white font-medium"><asp:Literal ID="litAdminName" runat="server" /></span></p>
-                <asp:LinkButton ID="btnLogout" runat="server" OnClick="btnLogout_Click" CausesValidation="false" CssClass="mt-1 block w-full text-left px-2 py-2 rounded-md text-neutral-400 hover:bg-neutral-800 hover:text-white transition cursor-pointer">Đăng xuất</asp:LinkButton>
+            <div class="p-3 border-t border-neutral-800 text-sm flex items-center justify-between lg:block">
+                <p class="px-2 py-1 text-neutral-500">Xin chào, <span class="lg:block text-white font-medium"><asp:Literal ID="litAdminName" runat="server" /></span></p>
+                <asp:LinkButton ID="btnLogout" runat="server" OnClick="btnLogout_Click" CausesValidation="false" CssClass="lg:mt-1 block lg:w-full text-left px-3 py-2 rounded-md text-neutral-400 hover:bg-neutral-800 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">Đăng xuất</asp:LinkButton>
             </div>
         </aside>
 
@@ -54,5 +130,21 @@
             <asp:ContentPlaceHolder ID="MainContent" runat="server" />
         </main>
     </form>
+    <script>
+        const toggle = document.getElementById('menuToggle');
+        const rail = document.getElementById('adminRail');
+        function showMenu(open) {
+            rail.classList.toggle('expanded', open);
+            toggle.setAttribute('aria-expanded', String(open));
+            toggle.textContent = open ? '× Đóng' : '☰ Menu';
+        }
+        toggle.addEventListener('click', () => showMenu(!rail.classList.contains('expanded')));
+        rail.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && rail.classList.contains('expanded')) {
+                showMenu(false);
+                toggle.focus();
+            }
+        });
+    </script>
 </body>
 </html>

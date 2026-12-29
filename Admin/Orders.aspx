@@ -38,7 +38,7 @@
                 <h2 id="orderListHeading" class="text-lg font-semibold text-neutral-950">Danh sách đơn hàng</h2>
                 <p class="text-sm text-neutral-600">Hiển thị <span class="font-semibold tabular-nums text-neutral-950"><asp:Literal ID="litOrderCount" runat="server" /></span> đơn hàng (mới nhất trước).</p>
             </div>
-            <div class="space-y-4 p-5">
+            <div class="space-y-4 p-5 bg-neutral-50">
                 <asp:Repeater ID="rptOrders" runat="server" OnItemDataBound="rptOrders_ItemDataBound" OnItemCommand="rptOrders_ItemCommand">
                     <ItemTemplate>
                         <article class="nova-order-card border border-neutral-200 bg-white"
@@ -61,11 +61,11 @@
                                     <p class="text-sm text-neutral-600 tabular-nums"><%# Encode(Eval("CustomerPhone")) %></p>
                                     <p class="mt-1 max-w-md text-sm text-neutral-600 break-words"><%# Encode(Eval("ShippingAddress")) %></p>
                                 </div>
-                                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                <div class="flex flex-wrap items-center gap-3 shrink-0">
                                     <span class="<%# OrderStatusBadgeClass(Eval("OrderStatus")) %>"><%# Encode(Eval("StatusVietnamese")) %></span>
                                     <button type="button" data-print-invoice="1"
                                         aria-label="In hóa đơn đơn hàng số <%# Eval("OrderID") %>"
-                                        class="cursor-pointer border border-neutral-900 bg-white px-3 py-1 text-xs font-semibold uppercase tracking-wider text-neutral-900 transition hover:bg-neutral-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2">
+                                        class="cursor-pointer border border-neutral-900 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-wider text-neutral-900 transition hover:bg-neutral-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2">
                                         In hóa đơn
                                     </button>
                                 </div>
@@ -75,7 +75,7 @@
                                 <details>
                                     <summary class="cursor-pointer select-none text-sm font-semibold text-neutral-950 hover:underline">Xem chi tiết các món (<%# Eval("OrderDetails.Count") %>)</summary>
                                     <div class="mt-3 overflow-x-auto">
-                                        <table class="w-full text-left text-sm">
+                                        <table class="records w-full text-left text-sm">
                                             <caption class="sr-only">Chi tiết đơn hàng <%# Eval("OrderID") %></caption>
                                             <thead class="bg-neutral-50 text-xs uppercase tracking-wider text-neutral-500">
                                                 <tr>
@@ -97,12 +97,12 @@
                                                             data-item-qty="<%# Eval("Quantity") %>"
                                                             data-item-price="<%# Encode(FormatMoney(Eval("UnitPrice"))) %>"
                                                             data-item-total="<%# Encode(FormatMoney(Eval("LineTotal"))) %>">
-                                                            <td class="px-3 py-2 break-words"><%# Encode(Eval("Variant.Product.ProductName")) %></td>
-                                                            <td class="px-3 py-2"><%# Encode(Eval("Variant.ColorName")) %> / <%# Encode(Eval("Variant.SizeName")) %></td>
-                                                            <td class="px-3 py-2 break-all text-neutral-600"><%# Encode(Eval("Variant.SKU")) %></td>
-                                                            <td class="px-3 py-2 text-right tabular-nums"><%# Eval("Quantity") %></td>
-                                                            <td class="px-3 py-2 text-right tabular-nums"><%# FormatMoney(Eval("UnitPrice")) %></td>
-                                                            <td class="px-3 py-2 text-right font-semibold tabular-nums"><%# FormatMoney(Eval("LineTotal")) %></td>
+                                                            <td data-label="Sản phẩm" class="px-3 py-2 break-words"><%# Encode(Eval("Variant.Product.ProductName")) %></td>
+                                                            <td data-label="Màu / Size" class="px-3 py-2"><%# Encode(Eval("Variant.ColorName")) %> / <%# Encode(Eval("Variant.SizeName")) %></td>
+                                                            <td data-label="SKU" class="px-3 py-2 break-all text-neutral-600"><%# Encode(Eval("Variant.SKU")) %></td>
+                                                            <td data-label="SL" class="px-3 py-2 text-right tabular-nums"><%# Eval("Quantity") %></td>
+                                                            <td data-label="Đơn giá" class="px-3 py-2 text-right tabular-nums"><%# FormatMoney(Eval("UnitPrice")) %></td>
+                                                            <td data-label="Thành tiền" class="px-3 py-2 text-right font-semibold tabular-nums"><%# FormatMoney(Eval("LineTotal")) %></td>
                                                         </tr>
                                                     </ItemTemplate>
                                                 </asp:Repeater>

@@ -27,19 +27,20 @@
 
         <section aria-labelledby="productListHeading" class="mb-8 border border-neutral-200 bg-white">
             <div class="border-b border-neutral-200 p-5">
+                <a href="#productForm" class="float-right bg-neutral-900 px-3 py-2 text-sm text-white hover:bg-neutral-700">Thêm / sửa</a>
                 <h2 id="productListHeading" class="text-lg font-semibold text-neutral-950">Danh sách sản phẩm</h2>
                 <p class="text-sm text-neutral-600">Hiển thị <span class="font-semibold tabular-nums text-neutral-950"><asp:Literal ID="litProductCount" runat="server" /></span> sản phẩm. Sản phẩm đã có lịch sử đơn hàng không thể xóa (hãy chọn Ngừng bán).</p>
             </div>
             <div class="overflow-x-auto">
-                <table class="w-full text-left text-sm">
+                <table class="records w-full text-left text-sm">
                     <caption class="sr-only">Danh sách sản phẩm có thể sửa, xóa hoặc ngừng bán</caption>
                     <thead class="bg-neutral-50 text-xs uppercase tracking-wider text-neutral-500">
                         <tr>
                             <th scope="col" class="px-5 py-3">Sản phẩm</th>
                             <th scope="col" class="px-5 py-3">Danh mục</th>
-                            <th scope="col" class="px-5 py-3 text-right">Giá gốc</th>
+
                             <th scope="col" class="px-5 py-3 text-right">Giá bán</th>
-                            <th scope="col" class="px-5 py-3 text-right">Biến thể / Tồn kho</th>
+                            <th scope="col" class="px-5 py-3 text-right">Tồn kho</th>
                             <th scope="col" class="px-5 py-3">Trạng thái</th>
                             <th scope="col" class="px-5 py-3 text-right">Thao tác</th>
                         </tr>
@@ -48,7 +49,7 @@
                         <asp:Repeater ID="rptProducts" runat="server" OnItemCommand="rptProducts_ItemCommand">
                             <ItemTemplate>
                                 <tr class="border-t border-neutral-200 align-top">
-                                    <td class="px-5 py-3">
+                                    <td data-label="Sản phẩm" class="px-5 py-3">
                                         <div class="flex min-w-0 items-center gap-3">
                                             <asp:Image ID="imgProduct" runat="server" Visible='<%# HasProductImage(Eval("Thumbnail")) %>' ImageUrl='<%# ResolveProductImageUrl(Eval("Thumbnail")) %>' AlternateText='<%# Convert.ToString(Eval("ProductName")) %>' Width="48" Height="64" CssClass="h-16 w-12 shrink-0 border border-neutral-200 bg-neutral-100 object-cover" />
                                             <asp:Panel ID="pnlNoImage" runat="server" Visible='<%# !HasProductImage(Eval("Thumbnail")) %>' CssClass="flex h-16 w-12 shrink-0 items-center justify-center border border-neutral-200 bg-neutral-100 text-[10px] font-medium uppercase text-neutral-400">
@@ -60,24 +61,25 @@
                                             </div>
                                         </div>
                                     </td>
-                                    <td class="px-5 py-3 break-words"><%# Encode(Eval("CategoryName")) %></td>
-                                    <td class="px-5 py-3 text-right tabular-nums"><%# FormatMoney(Eval("Price")) %></td>
-                                    <td class="px-5 py-3 text-right tabular-nums">
+                                    <td data-label="Danh mục" class="px-5 py-3 break-words"><%# Encode(Eval("CategoryName")) %></td>
+
+                                    <td data-label="Giá bán" class="px-5 py-3 text-right tabular-nums">
                                         <p class="font-semibold"><%# FormatMoney(Eval("EffectivePrice")) %></p>
+                                        <del class="text-xs text-neutral-500"><%# (bool)Eval("HasSale") ? FormatMoney(Eval("Price")) : "" %></del>
                                         <p class="text-xs <%# (bool)Eval("HasSale") ? "text-red-600 font-medium" : "text-neutral-500" %>"><%# (bool)Eval("HasSale") ? "Sale -" + Eval("DiscountPercent").ToString() + "%" : "Giá niêm yết" %></p>
                                     </td>
-                                    <td class="px-5 py-3 text-right tabular-nums">
+                                    <td data-label="Tồn kho" class="px-5 py-3 text-right tabular-nums">
                                         <a href="<%# ResolveUrl("~/Admin/ProductVariants.aspx?productId=" + Convert.ToString(Eval("ProductID"))) %>" class="inline-block text-right underline-offset-2 hover:underline">
                                             <p class="font-semibold text-neutral-950"><%# Eval("VariantCount") %> biến thể</p>
                                             <p class="text-xs <%# StockSummaryCss(Eval("TotalStock")) %>">Tồn: <%# Eval("TotalStock") %></p>
                                         </a>
                                     </td>
-                                    <td class="px-5 py-3">
+                                    <td data-label="Trạng thái" class="px-5 py-3">
                                         <span class="<%# (bool)Eval("IsActive") ? "inline-flex border border-green-300 bg-green-50 px-2 py-1 text-xs font-semibold text-green-800" : "inline-flex border border-neutral-300 bg-neutral-100 px-2 py-1 text-xs font-semibold text-neutral-600" %>">
                                             <%# (bool)Eval("IsActive") ? "Đang bán" : "Ngừng bán" %>
                                         </span>
                                     </td>
-                                    <td class="px-5 py-3">
+                                    <td data-label="Thao tác" class="px-5 py-3">
                                         <div class="flex flex-wrap justify-end gap-2">
                                             <asp:Button ID="btnEditProduct" runat="server" Text="Sửa" CommandName="Edit" CommandArgument='<%# Eval("ProductID") %>' CausesValidation="false" CssClass="cursor-pointer border border-neutral-900 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-neutral-950 transition hover:bg-neutral-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2" />
                                             <asp:HyperLink ID="lnkVariants" runat="server" Text="Biến thể" NavigateUrl='<%# "~/Admin/ProductVariants.aspx?productId=" + Convert.ToString(Eval("ProductID")) %>' CssClass="inline-flex border border-neutral-300 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-neutral-700 transition hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2" />
@@ -103,7 +105,7 @@
             </asp:Panel>
         </section>
 
-        <section aria-labelledby="productFormHeading" class="border border-neutral-200 bg-white p-5">
+        <section id="productForm" aria-labelledby="productFormHeading" class="border border-neutral-200 bg-white p-5">
             <h2 id="productFormHeading" class="text-lg font-semibold text-neutral-950">Thêm / sửa sản phẩm</h2>
             <p class="mt-1 text-sm text-neutral-600"><asp:Literal ID="litProductFormMode" runat="server" Text="Thêm sản phẩm mới" /></p>
 

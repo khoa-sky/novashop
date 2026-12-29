@@ -55,6 +55,56 @@ body {
     width: 100%;
 }
 
+/* Mega Menu điều hướng trên Header NOVA.VN (Desktop lg+) */
+.nova-mega-trigger {
+    position: relative;
+}
+
+.nova-mega-trigger::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background-color: var(--nova-sale);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.2s ease;
+}
+
+.nova-mega-trigger.is-open {
+    color: var(--nova-sale) !important;
+}
+
+.nova-mega-trigger.is-open::after {
+    transform: scaleX(1);
+}
+
+.nova-mega-chevron {
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.nova-mega-trigger.is-open .nova-mega-chevron {
+    transform: rotate(180deg);
+    color: var(--nova-sale);
+}
+
+.nova-mega-host {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-4px);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+}
+
+.nova-mega-host.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
 /* Nút chọn Màu sắc & Size trên ProductDetail */
 .nova-pill {
     display: inline-flex;
@@ -148,37 +198,1086 @@ body {
     display: flex;
 }
 
-/* Nút Cuộn lên đầu trang (Back-to-top) */
+/* Nút Cuộn lên đầu trang (Back-to-top — đặt gọn phía trên nút AI Chatbot để không bao giờ đè nhau) */
 .nova-back-to-top {
     position: fixed;
     right: 1.25rem;
-    bottom: 1.25rem;
-    z-index: 45;
+    bottom: 5.5rem;
+    z-index: 44;
     width: 2.75rem;
     height: 2.75rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     border: 1px solid #171717;
-    background-color: #171717;
-    color: #ffffff;
+    background-color: #ffffff;
+    color: #171717;
     cursor: pointer;
     touch-action: manipulation;
     opacity: 0;
     pointer-events: none;
     transform: translateY(8px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
     transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
 .nova-back-to-top:hover {
-    background-color: #ffffff;
-    color: #171717;
+    background-color: #171717;
+    color: #ffffff;
 }
 
 .nova-back-to-top.is-visible {
     opacity: 1;
     pointer-events: auto;
     transform: translateY(0);
+}
+
+/* ===================================================================== */
+/* TRỢ LÝ AI CHATBOT TƯ VẤN MUA SẮM — EDITORIAL MINIMALIST NOVA.VN       */
+/* ===================================================================== */
+.nova-chat-launcher {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 48;
+    width: 3.5rem;
+    height: 3.5rem;
+    padding: 0;
+    border-radius: 9999px;
+    border: 1.5px solid #ffffff;
+    background-color: #171717;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    touch-action: manipulation;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nova-chat-launcher:hover {
+    background-color: #000000;
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.28);
+}
+
+.nova-chat-launcher:focus-visible {
+    outline: 2px solid #171717;
+    outline-offset: 3px;
+}
+
+.nova-chat-mark {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 1.2em;
+    height: 1.1em;
+    font: 600 1.85rem/1 'Playfair Display', Georgia, serif;
+    letter-spacing: 0;
+}
+
+.nova-chat-mark > span {
+    transform: translate(-0.06em, -0.06em);
+}
+
+.nova-chat-mark::after {
+    content: "";
+    position: absolute;
+    bottom: -0.05em;
+    left: 0.17em;
+    width: 0.85em;
+    height: 0.16em;
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 0, 100% 22%, 29% 22%, 6% 100%, 11% 22%, 0 22%);
+}
+
+.nova-chat-mark svg {
+    position: absolute;
+    width: 0.44em;
+    top: -0.09em;
+    right: -0.06em;
+    color: #f5d699;
+    filter: drop-shadow(0 0 1px #171717);
+}
+
+.nova-chat-avatar .nova-chat-mark {
+    font-size: 1.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nova-chat-launcher, .nova-chat-window { transition: none; }
+}
+
+.nova-chat-launcher-logo {
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 9999px;
+    object-fit: cover;
+    background-color: #ffffff;
+}
+
+.nova-chat-window {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 5.25rem;
+    z-index: 49;
+    width: min(416px, calc(100vw - 1.5rem));
+    height: min(620px, calc(100vh - 6.5rem));
+    background-color: #ffffff;
+    border: 1px solid #171717;
+    box-shadow: 0 28px 64px -18px rgba(0, 0, 0, 0.24);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(10px) scale(0.985);
+    transform-origin: bottom right;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+.nova-chat-window.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+}
+
+.nova-chat-header {
+    background-color: #0f0f0f;
+    color: #ffffff;
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid #262626;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
+.nova-chat-avatar {
+    width: 2.3rem;
+    height: 2.3rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background-color: #1c1c1c;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.nova-chat-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.nova-chat-icon-btn {
+    width: 1.95rem;
+    height: 1.95rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e5e5e5;
+    background: transparent;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.nova-chat-icon-btn:hover:not(:disabled) {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.65);
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.nova-chat-icon-btn:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+.nova-chat-icon-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.nova-chat-status-banner {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.7rem;
+    line-height: 1.4;
+    border-bottom: 1px solid #e5e5e5;
+    background-color: #fafafa;
+    color: #404040;
+    flex-shrink: 0;
+}
+
+.nova-chat-status-banner.is-visible {
+    display: flex;
+}
+
+.nova-chat-status-banner.is-error {
+    background-color: #171717;
+    color: #fafafa;
+    border-bottom-color: #262626;
+}
+
+.nova-chat-body-wrap {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.nova-chat-messages {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 1rem 0.95rem 1.25rem;
+    background-color: #fafafa;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    overscroll-behavior: contain;
+    scroll-behavior: smooth;
+}
+
+.nova-chat-scroll-pill {
+    position: absolute;
+    left: 50%;
+    bottom: 0.65rem;
+    transform: translate(-50%, 8px);
+    z-index: 6;
+    border: 1px solid #171717;
+    background-color: #ffffff;
+    color: #171717;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.nova-chat-scroll-pill.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+}
+
+.nova-chat-scroll-pill:hover {
+    background-color: #171717;
+    color: #ffffff;
+}
+
+.nova-chat-bubble-bot {
+    align-self: flex-start;
+    width: 100%;
+    max-width: 96%;
+    background-color: #ffffff;
+    border: 1px solid #e5e5e5;
+    color: #171717;
+    padding: 0.8rem 0.9rem;
+    font-size: 0.8125rem;
+    line-height: 1.62;
+    white-space: pre-line;
+}
+
+.nova-chat-bubble-bot.is-error {
+    border-color: #171717;
+    background-color: #ffffff;
+}
+
+.nova-chat-bubble-user {
+    align-self: flex-end;
+    max-width: 84%;
+    background-color: #171717;
+    color: #ffffff;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    white-space: pre-line;
+}
+
+/* Hiệu ứng đang suy nghĩ tinh tế (editorial monochrome hairline) */
+.nova-chat-thinking {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.nova-chat-thinking-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: #525252;
+}
+
+.nova-chat-thinking-dot {
+    width: 0.35rem;
+    height: 0.35rem;
+    border-radius: 9999px;
+    background-color: #171717;
+    animation: novaChatPulse 1.4s ease-in-out infinite;
+}
+
+.nova-chat-thinking-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.nova-chat-thinking-bar {
+    height: 2px;
+    width: 100%;
+    background: linear-gradient(90deg, #e5e5e5 0%, #171717 45%, #e5e5e5 90%);
+    background-size: 220% 100%;
+    animation: novaChatShimmer 1.5s ease-in-out infinite;
+}
+
+.nova-chat-thinking-bar.is-short {
+    width: 68%;
+    animation-delay: 0.2s;
+}
+
+.nova-chat-cursor {
+    display: inline-block;
+    width: 1.5px;
+    height: 0.95em;
+    margin-left: 2px;
+    vertical-align: text-bottom;
+    background-color: #171717;
+    animation: novaChatCursor 0.9s steps(2, start) infinite;
+}
+
+@keyframes novaChatPulse {
+    0%, 100% { opacity: 0.25; transform: scale(0.85); }
+    50% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes novaChatShimmer {
+    0% { background-position: 100% 0; }
+    100% { background-position: -100% 0; }
+}
+
+@keyframes novaChatCursor {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Khối Combo Outfit kèm tổng tiền */
+.nova-chat-combo {
+    margin-top: 0.7rem;
+    border: 1px solid #171717;
+    background-color: #ffffff;
+}
+
+.nova-chat-combo-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.5rem 0.7rem;
+    border-bottom: 1px solid #e5e5e5;
+    background-color: #fafafa;
+}
+
+.nova-chat-combo-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #171717;
+    letter-spacing: 0.02em;
+}
+
+.nova-chat-combo-count {
+    font-size: 0.64rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #525252;
+    white-space: nowrap;
+}
+
+.nova-chat-combo .nova-chat-products {
+    margin-top: 0;
+    padding: 0.55rem;
+}
+
+.nova-chat-combo-foot {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    padding: 0.55rem 0.7rem;
+    border-top: 1px solid #171717;
+    background-color: #fafafa;
+}
+
+.nova-chat-combo-total-label {
+    font-size: 0.66rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #525252;
+}
+
+.nova-chat-combo-total-price {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #171717;
+    font-variant-numeric: tabular-nums;
+}
+
+.nova-chat-combo-budget {
+    width: 100%;
+    font-size: 0.69rem;
+    color: #525252;
+}
+
+.nova-chat-combo-cta-btn {
+    width: 100%;
+    margin-top: 0.35rem;
+    min-height: 2.1rem;
+    padding: 0.4rem 0.65rem;
+    border: 1px solid #171717;
+    background-color: #171717;
+    color: #ffffff;
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nova-chat-combo-cta-btn:hover {
+    background-color: #000000;
+}
+
+.nova-chat-combo-picker {
+    border-top: 1px solid #e5e5e5;
+    background-color: #ffffff;
+    padding: 0.65rem 0.7rem;
+}
+
+.nova-chat-combo-picker[hidden] {
+    display: none;
+}
+
+.nova-chat-combo-picker-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.nova-chat-combo-item-row {
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.nova-chat-combo-item-row:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+/* Thẻ bảng so sánh trực quan 2-3 mẫu */
+.nova-chat-compare-card {
+    margin-top: 0.7rem;
+    border: 1px solid #171717;
+    background-color: #ffffff;
+}
+
+.nova-chat-compare-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.45rem 0.7rem;
+    border-bottom: 1px solid #e5e5e5;
+    background-color: #fafafa;
+}
+
+.nova-chat-compare-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #171717;
+    letter-spacing: 0.02em;
+}
+
+.nova-chat-compare-badge {
+    font-size: 0.62rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #525252;
+}
+
+.nova-chat-compare-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.nova-chat-compare-table {
+    width: 100%;
+    min-width: 410px;
+    border-collapse: collapse;
+    font-size: 0.7rem;
+    line-height: 1.42;
+    color: #262626;
+}
+
+.nova-chat-compare-table thead th {
+    text-align: left;
+    font-size: 0.61rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #525252;
+    background-color: #fafafa;
+    padding: 0.42rem 0.55rem;
+    border-bottom: 1px solid #e5e5e5;
+    white-space: nowrap;
+}
+
+.nova-chat-compare-table tbody td {
+    padding: 0.48rem 0.55rem;
+    border-top: 1px solid #f0f0f0;
+    vertical-align: top;
+}
+
+.nova-chat-compare-name {
+    min-width: 112px;
+}
+
+/* Danh sách thẻ sản phẩm (Desktop: xếp dọc gọn; Mobile: Carousel vuốt ngang) */
+.nova-chat-products {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin-top: 0.65rem;
+}
+
+.nova-chat-carousel-hint {
+    display: none;
+}
+
+.nova-chat-product-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 0.6rem;
+    border: 1px solid #e5e5e5;
+    background-color: #ffffff;
+    color: inherit;
+    transition: border-color 0.15s ease;
+}
+
+.nova-chat-product-card:hover {
+    border-color: #171717;
+}
+
+.nova-chat-product-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+}
+
+.nova-chat-product-thumb {
+    width: 3.35rem;
+    height: 4.45rem;
+    object-fit: cover;
+    background-color: #f5f5f5;
+    border: 1px solid #eeeeee;
+    flex-shrink: 0;
+}
+
+.nova-chat-role-badge {
+    display: inline-block;
+    font-size: 0.6rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #525252;
+    border: 1px solid #d4d4d4;
+    padding: 0.08rem 0.35rem;
+    margin-bottom: 0.2rem;
+}
+
+.nova-chat-product-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding-top: 0.45rem;
+    border-top: 1px solid #f0f0f0;
+}
+
+.nova-chat-btn-outline,
+.nova-chat-btn-solid {
+    flex: 1 1 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 1.95rem;
+    padding: 0.3rem 0.55rem;
+    font-size: 0.67rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.nova-chat-btn-outline {
+    border: 1px solid #d4d4d4;
+    background-color: #ffffff;
+    color: #171717;
+}
+
+.nova-chat-btn-outline:hover:not(:disabled) {
+    border-color: #171717;
+    background-color: #f5f5f5;
+}
+
+.nova-chat-btn-solid {
+    border: 1px solid #171717;
+    background-color: #171717;
+    color: #ffffff;
+}
+
+.nova-chat-btn-solid:hover:not(:disabled) {
+    background-color: #000000;
+}
+
+.nova-chat-btn-solid:disabled,
+.nova-chat-btn-outline:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Bộ chọn Màu & Size + Xác nhận trước khi thêm giỏ */
+.nova-chat-variant-panel {
+    border-top: 1px solid #e5e5e5;
+    padding-top: 0.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.nova-chat-variant-label {
+    font-size: 0.64rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #525252;
+    margin-bottom: 0.25rem;
+}
+
+.nova-chat-variant-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+}
+
+.nova-chat-vpill {
+    min-height: 1.65rem;
+    min-width: 1.9rem;
+    padding: 0.18rem 0.5rem;
+    border: 1px solid #d4d4d4;
+    background-color: #ffffff;
+    color: #171717;
+    font-size: 0.69rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+}
+
+.nova-chat-vpill:hover:not(:disabled) {
+    border-color: #171717;
+}
+
+.nova-chat-vpill.is-active {
+    border-color: #171717;
+    background-color: #171717;
+    color: #ffffff;
+}
+
+.nova-chat-vpill:disabled {
+    opacity: 0.38;
+    text-decoration: line-through;
+    cursor: not-allowed;
+}
+
+.nova-chat-qty-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.nova-chat-qty-box {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #d4d4d4;
+    background-color: #ffffff;
+}
+
+.nova-chat-qty-box button {
+    width: 1.65rem;
+    height: 1.65rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    background: transparent;
+    color: #171717;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.nova-chat-qty-box button:hover:not(:disabled) {
+    background-color: #f5f5f5;
+}
+
+.nova-chat-qty-box span {
+    min-width: 1.65rem;
+    text-align: center;
+    font-size: 0.74rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    border-left: 1px solid #e5e5e5;
+    border-right: 1px solid #e5e5e5;
+}
+
+.nova-chat-confirm-box {
+    border: 1px solid #171717;
+    background-color: #fafafa;
+    padding: 0.55rem 0.65rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.73rem;
+    line-height: 1.45;
+}
+
+.nova-chat-cart-feedback {
+    border: 1px solid #e5e5e5;
+    background-color: #fafafa;
+    padding: 0.45rem 0.6rem;
+    font-size: 0.72rem;
+    color: #171717;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+/* Hành động phụ trên tin nhắn (Thử lại / trạng thái dừng) */
+.nova-chat-msg-footer {
+    margin-top: 0.55rem;
+    padding-top: 0.45rem;
+    border-top: 1px solid #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.7rem;
+    color: #737373;
+}
+
+.nova-chat-inline-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    border: 1px solid #d4d4d4;
+    background-color: #ffffff;
+    color: #171717;
+    padding: 0.22rem 0.55rem;
+    font-size: 0.66rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.nova-chat-inline-action:hover {
+    border-color: #171717;
+    background-color: #171717;
+    color: #ffffff;
+}
+
+.nova-chat-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.6rem;
+}
+
+.nova-chat-chip {
+    border: 1px solid #d4d4d4;
+    background-color: #ffffff;
+    color: #262626;
+    font-size: 0.7rem;
+    line-height: 1.35;
+    padding: 0.36rem 0.68rem;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.nova-chat-chip:hover {
+    border-color: #171717;
+    background-color: #171717;
+    color: #ffffff;
+}
+
+.nova-chat-input-bar {
+    border-top: 1px solid #e5e5e5;
+    background-color: #ffffff;
+    padding: 0.65rem 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-shrink: 0;
+}
+
+.nova-chat-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    border: 1px solid #d4d4d4;
+    padding: 0.56rem 0.75rem;
+    font-size: 0.8125rem;
+    color: #171717;
+    background-color: #ffffff;
+    transition: border-color 0.15s ease;
+}
+
+.nova-chat-input:focus {
+    outline: none;
+    border-color: #171717;
+}
+
+.nova-chat-send-btn,
+.nova-chat-stop-btn {
+    padding: 0.56rem 0.9rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.nova-chat-send-btn {
+    background-color: #171717;
+    color: #ffffff;
+    border: 1px solid #171717;
+}
+
+.nova-chat-send-btn:hover:not(:disabled) {
+    background-color: #000000;
+}
+
+.nova-chat-send-btn:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+}
+
+.nova-chat-stop-btn {
+    background-color: #ffffff;
+    color: #171717;
+    border: 1px solid #171717;
+}
+
+.nova-chat-stop-btn:hover {
+    background-color: #171717;
+    color: #ffffff;
+}
+
+.nova-chat-stop-btn[hidden],
+.nova-chat-send-btn[hidden] {
+    display: none;
+}
+
+@media (max-width: 640px) {
+    .nova-chat-window {
+        right: 0.5rem;
+        bottom: 4.75rem;
+        width: calc(100vw - 1rem);
+        height: min(600px, calc(100dvh - 5.6rem));
+    }
+
+    .nova-chat-launcher {
+        right: 0.85rem;
+        bottom: 0.85rem;
+    }
+
+    .nova-back-to-top {
+        right: 0.85rem;
+        bottom: 4.95rem;
+    }
+
+    /* Carousel vuốt ngang cho thẻ sản phẩm trên mobile */
+    .nova-chat-products {
+        flex-direction: row;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 0.35rem;
+        gap: 0.6rem;
+        scrollbar-width: none;
+    }
+
+    .nova-chat-products::-webkit-scrollbar {
+        display: none;
+    }
+
+    .nova-chat-products .nova-chat-product-card {
+        flex: 0 0 85%;
+        min-width: 85%;
+        scroll-snap-align: start;
+    }
+
+    .nova-chat-products.is-single .nova-chat-product-card {
+        flex: 0 0 100%;
+        min-width: 100%;
+    }
+
+    .nova-chat-carousel-hint {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 0.45rem;
+        font-size: 0.65rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #737373;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nova-chat-thinking-dot,
+    .nova-chat-thinking-bar,
+    .nova-chat-cursor {
+        animation: none;
+    }
+    .nova-chat-messages {
+        scroll-behavior: auto;
+    }
+}
+
+/* Carousel ảnh sản phẩm ngẫu nhiên mượt mà trên Hero Trang chủ */
+.nova-hero-carousel {
+    user-select: none;
+    touch-action: pan-y;
+}
+
+.nova-hero-track {
+    display: flex;
+    width: 100%;
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+.nova-hero-slide {
+    flex: 0 0 100%;
+    min-width: 100%;
+}
+
+.nova-hero-img {
+    transform: scale(1.03);
+    transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nova-hero-slide.is-active .nova-hero-img {
+    transform: scale(1);
+}
+
+.nova-hero-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    width: 2.35rem;
+    height: 2.35rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    background-color: rgba(23, 23, 23, 0.55);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    transition: opacity 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.nova-hero-nav-btn:hover {
+    background-color: rgba(23, 23, 23, 0.88);
+}
+
+.nova-hero-nav-btn:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+.nova-hero-dots {
+    position: absolute;
+    left: 1.5rem;
+    right: 1.5rem;
+    bottom: 0.9rem;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.nova-hero-dot {
+    flex: 1 1 0;
+    height: 2.5px;
+    padding: 0;
+    border: 0;
+    background-color: rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.nova-hero-dot:hover {
+    background-color: rgba(255, 255, 255, 0.7);
+}
+
+.nova-hero-dot.is-active {
+    background-color: #ffffff;
 }
 
 /* Tôn trọng thiết lập giảm chuyển động của người dùng */

@@ -22,12 +22,13 @@
 
 **NOVA.VN (`NovaShop`)** là hệ thống thương mại điện tử chuyên biệt cho ngành hàng **Thời trang & Quần áo**, được thiết kế với các tiêu chuẩn thực tế:
 
-- **Quản lý Biến thể Thời trang thực tế (`ProductVariants`):** Mỗi mẫu quần áo (`Product`) không chỉ có tên và giá, mà được chia thành các biến thể cụ thể theo **Màu sắc (`Đen`, `Trắng Kem`, `Be Cát`...)** và **Kích cỡ (`S`, `M`, `L`, `XL`)**, quản lý mã `SKU` và số lượng tồn kho (`StockQuantity`) riêng biệt cho từng Size/Màu.
+- **Quản lý Biến thể Thời trang thực tế (`ProductVariants`):** Mỗi mẫu quần áo (`Product`) không chỉ có tên và giá, mà được chia thành các biến thể cụ thể theo **Màu sắc (`Đen`, `Trắng Kem`, `Be Cát`...)** và **Kích cỡ (`S`, `M`, `L`, `XL`, `One Size`)**, quản lý mã `SKU` và số lượng tồn kho (`StockQuantity`) riêng biệt cho từng Size/Màu.
 - **Tự động khởi tạo CSDL & Seed Data (`ShopDbInitializer`):** Ngay lần chạy đầu tiên (`F5` trong Visual Studio), Entity Framework 6 tự động khởi tạo cơ sở dữ liệu `NovaShopDB` trên SQL Server kèm theo:
-  - **2 tài khoản mẫu** (Admin & Khách hàng) đã mã hóa mật khẩu `SHA-256`.
-  - **8 danh mục thời trang** chuẩn thanh điều hướng (`ÁO THUN`, `ÁO SƠ MI`, `ÁO KHOÁC`, `QUẦN JEANS`, `QUẦN DÀI`, `QUẦN TÂY`, `QUẦN SHORT`, `PHỤ KIỆN`).
-  - **20 sản phẩm quần áo mẫu** kèm ảnh chất lượng cao và **240 biến thể Size/Màu** (`NV-...`) sẵn sàng để demo.
+  - **2 tài khoản mẫu** (Admin & Khách hàng) băm mật khẩu an toàn chuẩn **PBKDF2-SHA256** (100.000 vòng, salt ngẫu nhiên 16 byte; tự động nâng cấp mật khẩu SHA-256 cũ khi đăng nhập).
+  - **8 danh mục thời trang** chuẩn thanh điều hướng & Mega Menu (`ÁO THUN`, `ÁO SƠ MI`, `ÁO KHOÁC`, `QUẦN JEANS`, `QUẦN DÀI`, `QUẦN TÂY`, `QUẦN SHORT`, `PHỤ KIỆN`).
+  - **142 sản phẩm thời trang** (bao gồm bộ sưu tập nổi bật lấy cảm hứng phong cách Chris Hemsworth, Chris Evans, Taylor Swift, Cristiano Ronaldo & BLACKPINK) kèm ảnh kiểm duyệt chất lượng cao và **1.521 biến thể Size/Màu** (`NV-...`) sẵn sàng để demo.
   - **1 đơn hàng mẫu** để kiểm thử ngay giao diện Admin và Lịch sử đơn hàng.
+- **Chatbot NOVA.VN AI — Stylist Thời Trang Nam Trực Tuyến:** Hỗ trợ đa nguồn AI pluggable (**Google Gemini**, **Ollama local**, **OpenAI** hoặc fallback mượt về **`StylistAdvisor`** cục bộ), streaming thời gian thực (SSE), tư vấn 7 phong cách & 6 dịp mặc, tư vấn size theo bảng số đo thực tế, **ghép combo & thêm trọn combo vào giỏ hàng 1 chạm có xác nhận**, **chip gợi ý thông minh theo sản phẩm đang xem**, **bảng so sánh trực quan 2–3 mẫu** và khóa dữ liệu kho thật 100% chống bịa giá/tồn kho.
 - **Đặt hàng an toàn với EF6 Database Transaction:** Khi khách đặt hàng (`OrderService.CreateOrderFromCart`), hệ thống khóa giao dịch (`BeginTransaction`), kiểm tra tồn kho thực tế, tạo `Order` + `OrderDetails` và tự động trừ `StockQuantity` của đúng biến thể Size/Màu. Nếu hết hàng hoặc có lỗi, toàn bộ giao dịch được `Rollback` an toàn.
 - **Giao diện Editorial Minimalist với Tailwind CSS:** Loại bỏ sự cứng nhắc của Bootstrap truyền thống, sử dụng **Tailwind CSS** kết hợp `<asp:Repeater>` để kiểm soát 100% HTML sạch, hiện đại, chuẩn Responsive trên Mobile & Desktop.
 
@@ -38,33 +39,34 @@
 | Tầng / Thành phần | Công nghệ áp dụng | Mô tả vai trò trong hệ thống |
 | :--- | :--- | :--- |
 | **Presentation Layer (UI)** | **ASP.NET Web Forms** (`MasterPage`, `Repeater`, Server Controls) + **Tailwind CSS** | Tách biệt giao diện Khách hàng (`Site.Master`) và Quản trị (`Admin/Admin.Master`). |
-| **Business / Service Layer** | **C# Static Services (`Services/*`)** | Đóng gói toàn bộ logic nghiệp vụ: `AuthService`, `CatalogService`, `CartService`, `OrderService`. |
+| **Business / Service Layer** | **C# Static Services (`Services/*`)** | Đóng gói toàn bộ logic nghiệp vụ: `AuthService`, `CatalogService`, `CartService`, `OrderService`, `AIChatService`, `StylistAdvisor`, `StylistPromptProvider`. |
 | **Data Access Layer (ORM)** | **Entity Framework 6 (`EntityFramework 6.4.4`)** | Truy vấn bằng **LINQ to Entities**, chống SQL Injection 100%, quản lý quan hệ bằng Navigation Properties. |
 | **Database** | **SQL Server 2022 trên Docker** (`127.0.0.1,14333` — có hỗ trợ dự phòng `LocalDB`) | CSDL `NovaShopDB` chuẩn 3NF chạy đồng nhất cho cả 4 thành viên qua `docker-compose.yml`; kèm script `Database/InitShopDB.sql`. |
-| **Bảo mật (Security)** | **SHA-256 Password Hashing** + Session Role Guard | Mật khẩu không bao giờ lưu dạng thô; kiểm tra phân quyền `Admin` tập trung tại `Admin.Master`. |
+| **Bảo mật (Security)** | **PBKDF2-SHA256 Password Hashing** + `HttpOnly` Cookies + Request Validation + Session Role Guard | Mật khẩu băm PBKDF2-SHA256 (100.000 vòng + salt ngẫu nhiên, tự nâng cấp SHA-256 cũ); kiểm tra phân quyền `Admin` tập trung tại `Admin.Master`; bộ lọc PII & chống SSRF cho Chatbot AI. |
 
 ---
 
 ## 👥 3. Chức năng hệ thống theo 3 Vai trò
 
 ### 1️⃣ Khách vãng lai (`Guest`)
-- **Trang chủ (`Default.aspx`):** Header sticky hiện đại, Hero Banner phong cách Editorial, danh sách sản phẩm Nổi bật & Mới nhất.
-- **Khám phá & Lọc sản phẩm (`Products.aspx`):** Lọc theo danh mục (`?cat=`), lọc sản phẩm khuyến mãi (`?sale=1`), tìm kiếm theo từ khóa (`?kw=`), sắp xếp theo giá tăng/giảm/mới nhất và phân trang.
-- **Chi tiết sản phẩm (`ProductDetail.aspx`):** Xem thông tin chi tiết, chọn **Màu sắc & Kích cỡ (`S/M/L/XL`)**, kiểm tra tồn kho theo từng biến thể và thêm vào giỏ hàng.
+- **Trang chủ (`Default.aspx`):** Header sticky kèm **Mega Menu** 8 danh mục, Hero Carousel phong cách Editorial, danh sách sản phẩm Nổi bật (kết hợp bộ sưu tập phong cách biểu tượng & tự động random sản phẩm) và Mới nhất.
+- **Khám phá & Lọc sản phẩm (`Products.aspx`):** Lọc theo 8 tab danh mục (`?cat=`), lọc theo khoảng giá, lọc sản phẩm khuyến mãi (`?sale=1`), tìm kiếm theo từ khóa (`?kw=`), sắp xếp theo giá tăng/giảm/mới nhất và phân trang.
+- **Chi tiết sản phẩm (`ProductDetail.aspx`):** Xem bộ sưu tập ảnh, chọn **Màu sắc & Kích cỡ (`S/M/L/XL`, `One Size`)**, mở **Bảng hướng dẫn chọn size** chi tiết, kiểm tra tồn kho theo từng biến thể và thêm vào giỏ hàng.
+- **Chatbot Stylist AI (`NOVA.VN AI`):** Tư vấn chọn size theo số đo, phối đồ theo 7 phong cách & 6 dịp mặc, gợi ý theo ngữ cảnh sản phẩm đang xem, so sánh trực quan 2–3 mẫu dạng bảng, chọn size & thêm từng món hoặc **thêm trọn combo vào giỏ** ngay trong khung chat.
 - **Giỏ hàng (`Cart.aspx`):** Lưu trữ trên `Session["Cart"]`, cập nhật số lượng (có kiểm tra trần tồn kho `MaxStock`), xóa món, tự động tính tổng tiền.
 
 ### 2️⃣ Khách hàng thành viên (`Customer`)
-- **Đăng ký (`Register.aspx`) & Đăng nhập (`Login.aspx`):** Kiểm tra trùng Email, băm mật khẩu `SHA-256`, tự động chuyển hướng thông minh (`returnUrl`).
+- **Đăng ký (`Register.aspx`) & Đăng nhập (`Login.aspx`):** Kiểm tra trùng Email, băm mật khẩu **PBKDF2-SHA256** (tương thích ngược & tự nâng cấp tài khoản SHA-256 cũ), tự động chuyển hướng thông minh (`returnUrl`).
 - **Thanh toán & Đặt hàng (`Checkout.aspx`):** Tự động điền thông tin người nhận từ tài khoản, tạo đơn hàng qua EF6 Transaction và trừ tồn kho biến thể.
-- **Đơn hàng của tôi (`MyOrders.aspx`):** Theo dõi lịch sử các đơn hàng đã đặt, xem chi tiết từng sản phẩm (Size/Màu/Đơn giá), hỗ trợ **Hủy đơn hàng** khi đơn đang ở trạng thái *Chờ xử lý (`Pending`)* (hệ thống tự động hoàn lại số lượng tồn kho).
+- **Đơn hàng & Hồ sơ cá nhân (`MyOrders.aspx` & `MyOrders.aspx?tab=profile`):** Theo dõi lịch sử các đơn hàng đã đặt, xem chi tiết từng sản phẩm (Size/Màu/Đơn giá), hỗ trợ **Hủy đơn hàng** khi đơn đang ở trạng thái *Chờ xử lý (`Pending`)* (tự động hoàn tồn kho), đồng thời quản lý **Hồ sơ cá nhân**, hạng thành viên và **Đổi mật khẩu**.
 
 ### 3️⃣ Quản trị viên (`Admin`)
 - **Bảo vệ phân quyền (`Admin/Admin.Master`):** Tự động chặn người dùng chưa đăng nhập hoặc không phải `Role == "Admin"`.
-- **Dashboard tổng quan (`Admin/Default.aspx`):** Thống kê tổng doanh thu, số lượng đơn hàng, số sản phẩm đang kinh doanh và cảnh báo các biến thể sắp hết hàng.
+- **Dashboard tổng quan (`Admin/Default.aspx`):** Thống kê tổng doanh thu, số lượng đơn hàng, **biểu đồ phân bổ doanh thu & trạng thái đơn hàng trực quan**, số sản phẩm đang kinh doanh và cảnh báo các biến thể sắp hết hàng.
 - **Quản lý Danh mục (`Admin/Categories.aspx`):** Thêm, sửa, ẩn/hiện, sắp xếp thứ tự hiển thị danh mục trên thanh menu.
 - **Quản lý Sản phẩm (`Admin/Products.aspx`):** Thêm/sửa/ẩn sản phẩm, quản lý giá gốc - giá sale, upload hình ảnh đại diện.
 - **Quản lý Biến thể Size/Màu (`Admin/ProductVariants.aspx`):** Quản lý mã SKU, Màu sắc, Size (`S, M, L, XL`) và cập nhật số lượng tồn kho cho từng mẫu quần áo.
-- **Quản lý Đơn hàng (`Admin/Orders.aspx`):** Lọc đơn hàng theo trạng thái, xem chi tiết đơn và cập nhật luồng trạng thái (*Chờ xử lý `Pending` → Đang giao `Shipping` → Hoàn thành `Completed` / Đã hủy `Cancelled`*).
+- **Quản lý Đơn hàng & In hóa đơn (`Admin/Orders.aspx`):** Lọc đơn hàng theo trạng thái, tìm kiếm, xem chi tiết đơn, **In hóa đơn chuyên nghiệp** và cập nhật luồng trạng thái (*Chờ xử lý `Pending` → Đang giao `Shipping` → Hoàn thành `Completed` / Đã hủy `Cancelled`*).
 
 ---
 
@@ -105,16 +107,19 @@ novashop/
 │
 ├── Models/                             # [TEAM LEAD QUẢN LÝ] Các lớp Entity EF6 & DbContext
 │   ├── ShopDbContext.cs                # Lớp DbContext chính kết nối SQL Server
-│   ├── ShopDbInitializer.cs            # Tự động tạo DB + Seed 20 sản phẩm & 240 biến thể
+│   ├── ShopDbInitializer.cs            # Tự động tạo DB + Seed 142 sản phẩm & 1.521 biến thể
 │   ├── User.cs, Category.cs, Product.cs, ProductVariant.cs, ProductImage.cs
 │   ├── Order.cs, OrderDetail.cs
 │   └── CartItem.cs                     # ViewModel giỏ hàng lưu trong Session["Cart"]
 │
 ├── Services/                           # Tầng xử lý nghiệp vụ dùng LINQ to Entities
-│   ├── AuthService.cs                  # Đăng ký, Đăng nhập, Hash SHA-256, Phân quyền
+│   ├── AuthService.cs                  # Đăng ký, Đăng nhập, PBKDF2-SHA256, Phân quyền
 │   ├── CatalogService.cs               # Truy vấn Danh mục, Sản phẩm, Bộ lọc & Phân trang
 │   ├── CartService.cs                  # Quản lý giỏ hàng Session["Cart"] & kiểm tra tồn kho
-│   └── OrderService.cs                 # Đặt hàng EF6 Transaction, Hủy đơn & Duyệt trạng thái
+│   ├── OrderService.cs                 # Đặt hàng EF6 Transaction, Hủy đơn & Duyệt trạng thái
+│   ├── AIChatService.cs                # Pluggable AI Client (Gemini / Ollama / OpenAI / Fallback)
+│   ├── StylistAdvisor.cs               # Chuyên môn Stylist nam (7 phong cách, 6 dịp, size, combo, so sánh)
+│   └── StylistPromptProvider.cs        # Nạp & hot-reload System Prompt từ App_Data/Prompts/
 │
 ├── Site.Master / Site.Master.cs        # Layout chung phía Khách hàng (Tailwind CSS)
 ├── Default.aspx(.cs)                   # Trang chủ NOVA.VN
@@ -176,7 +181,7 @@ novashop/
    - Chuột phải vào Solution `NovaShop` → chọn **Restore NuGet Packages** (hoặc bấm `Ctrl + Shift + B` để Build).
 4. **Chạy dự án (`F5` hoặc `Ctrl + F5`):**
    - `Web.config` đã được trỏ sẵn vào Docker SQL Server (`127.0.0.1,14333`, database `NovaShopDB`).
-   - Ngay lần chạy đầu tiên, `ShopDbInitializer` trong `Global.asax.cs` sẽ **tự động tạo CSDL `NovaShopDB` trong container Docker và nạp sẵn 20 sản phẩm + 240 biến thể + tài khoản mẫu**.
+   - Ngay lần chạy đầu tiên, `ShopDbInitializer` trong `Global.asax.cs` sẽ **tự động tạo CSDL `NovaShopDB` trong container Docker và nạp sẵn 142 sản phẩm + 1.521 biến thể + tài khoản mẫu**.
    - *(Dự phòng nếu không bật Docker)*: Mở `Web.config`, chuyển comment sang dòng `(localdb)\MSSQLLocalDB`.
 
 ### 🔌 Thông tin kết nối Database (SSMS / Azure Data Studio / DBeaver / DataGrip)
@@ -287,4 +292,4 @@ Toàn bộ tài liệu phục vụ phát triển và viết Báo cáo Word BTL n
 - 📄 [**`docs/01_TONG_QUAN_DU_AN.md`**](./docs/01_TONG_QUAN_DU_AN.md): Phân tích yêu cầu, ma trận chức năng MVP vs. Mở rộng, sơ đồ Use Case, sơ đồ ERD 3NF và định hướng giao diện Tailwind CSS.
 - 📄 [**`docs/02_CAC_GIAI_DOAN_DU_AN.md`**](./docs/02_CAC_GIAI_DOAN_DU_AN.md): Lộ trình 8 giai đoạn triển khai dự án từ phân tích, thiết kế CSDL, code song song đến kiểm thử tích hợp và bảo vệ.
 - 📄 [**`docs/03_PHAN_CONG_VA_QUY_TAC_GIT.md`**](./docs/03_PHAN_CONG_VA_QUY_TAC_GIT.md): Bảng phân công chi tiết 4 người, quy định File Ownership, quy tắc Git chống conflict và Coding Conventions.
-- 📊 [**`docs/04_HIEN_TRANG_DU_AN.md`**](./docs/04_HIEN_TRANG_DU_AN.md): Báo cáo hiện trạng dự án chi tiết (những gì đã hoàn thành 100% ở tầng Models/Services và danh sách việc cần code tiếp ở từng file `.aspx` cho 4 thành viên).
+- 🤖 [**`docs/05_HUONG_DAN_AI_GITHUB_OLLAMA.md`**](./docs/05_HUONG_DAN_AI_GITHUB_OLLAMA.md): Hướng dẫn cấu hình nguồn AI cho Chatbot NOVA.VN AI (Google Gemini, Ollama local, OpenAI hoặc chế độ cục bộ `StylistAdvisor`).

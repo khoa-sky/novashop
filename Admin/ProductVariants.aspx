@@ -4,7 +4,7 @@
         <header class="mb-8 border-b border-neutral-200 pb-6">
             <p class="text-xs font-semibold uppercase tracking-widest text-neutral-500">NOVA.VN · Tồn kho</p>
             <h1 class="mt-2 text-3xl font-serif font-semibold tracking-wide text-neutral-950">Quản lý biến thể Size / Màu</h1>
-            <p class="mt-2 max-w-2xl text-sm leading-6 text-neutral-600">Quản lý SKU, màu sắc, kích cỡ (S/M/L/XL) và cập nhật nhanh tồn kho theo từng sản phẩm.</p>
+            <p class="mt-2 max-w-2xl text-sm leading-6 text-neutral-600">Quản lý SKU, màu sắc, kích cỡ và cập nhật nhanh tồn kho theo từng sản phẩm.</p>
         </header>
 
         <asp:HiddenField ID="hfProductID" runat="server" Value="" />
@@ -33,7 +33,7 @@
                     <p class="text-sm text-neutral-600">Tổng số: <span class="font-semibold tabular-nums text-neutral-950"><asp:Literal ID="litVariantCount" runat="server" /></span> biến thể. Biến thể đã có trong đơn hàng không thể xóa (hãy cập nhật tồn kho về 0).</p>
                 </div>
                 <div class="overflow-x-auto">
-                    <table class="w-full text-left text-sm">
+                    <table class="records w-full text-left text-sm">
                         <caption class="sr-only">Danh sách biến thể Size Màu và tồn kho</caption>
                         <thead class="bg-neutral-50 text-xs uppercase tracking-wider text-neutral-500">
                             <tr>
@@ -49,24 +49,24 @@
                             <asp:Repeater ID="rptVariants" runat="server" OnItemCommand="rptVariants_ItemCommand">
                                 <ItemTemplate>
                                     <tr class="border-t border-neutral-200 align-top">
-                                        <td class="px-5 py-3">
+                                        <td data-label="SKU" class="px-5 py-3">
                                             <p class="font-medium break-all text-neutral-950"><%# Encode(Eval("SKU")) %></p>
                                             <p class="text-xs text-neutral-500 tabular-nums">ID #<%# Eval("VariantID") %></p>
                                         </td>
-                                        <td class="px-5 py-3 break-words"><%# Encode(Eval("ColorName")) %></td>
-                                        <td class="px-5 py-3 font-medium"><%# Encode(Eval("SizeName")) %></td>
-                                        <td class="px-5 py-3 text-right tabular-nums">
+                                        <td data-label="Màu" class="px-5 py-3 break-words"><%# Encode(Eval("ColorName")) %></td>
+                                        <td data-label="Size" class="px-5 py-3 font-medium"><%# Encode(Eval("SizeName")) %></td>
+                                        <td data-label="Tồn kho" class="px-5 py-3 text-right tabular-nums">
                                             <span class="<%# StockBadgeCss(Eval("StockQuantity")) %>">
                                                 <%# FormatStockLabel(Eval("StockQuantity")) %>
                                             </span>
                                         </td>
-                                        <td class="px-5 py-3">
+                                        <td data-label="Cập nhật nhanh" class="px-5 py-3">
                                             <div class="flex min-w-[148px] justify-end gap-2">
                                                 <asp:TextBox ID="txtStockQuantityEdit" runat="server" Text='<%# Eval("StockQuantity").ToString() %>' TextMode="Number" CssClass="w-24 border border-neutral-300 px-3 py-1.5 text-sm tabular-nums transition focus:border-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900" AutoCompleteType="Disabled" aria-label="Số lượng tồn kho" />
                                                 <asp:Button ID="btnUpdateStock" runat="server" Text="Lưu" CommandName="UpdateStock" CommandArgument='<%# Eval("VariantID") %>' CausesValidation="false" CssClass="cursor-pointer border border-neutral-900 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-neutral-950 transition hover:bg-neutral-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2" />
                                             </div>
                                         </td>
-                                        <td class="px-5 py-3">
+                                        <td data-label="Thao tác" class="px-5 py-3">
                                             <div class="flex flex-wrap justify-end gap-2">
                                                 <asp:Button ID="btnEditVariant" runat="server" Text="Sửa" CommandName="Edit" CommandArgument='<%# Eval("VariantID") %>' CausesValidation="false" CssClass="cursor-pointer border border-neutral-900 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-neutral-950 transition hover:bg-neutral-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2" />
                                                 <asp:Button ID="btnDeleteVariant" runat="server" Text="Xóa" CommandName="Delete" CommandArgument='<%# Eval("VariantID") %>' CausesValidation="false" OnClientClick="return confirm('Xóa biến thể này? Biến thể đã có trong đơn hàng sẽ không bị xóa.');" CssClass="cursor-pointer border border-red-300 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-red-700 transition hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2" />
@@ -108,6 +108,7 @@
                             <asp:ListItem Value="M">M</asp:ListItem>
                             <asp:ListItem Value="L">L</asp:ListItem>
                             <asp:ListItem Value="XL">XL</asp:ListItem>
+                            <asp:ListItem Value="One Size">Một cỡ</asp:ListItem>
                         </asp:DropDownList>
                         <asp:RequiredFieldValidator ID="rfvSizeName" runat="server" ControlToValidate="ddlSizeName" ValidationGroup="Variant" ErrorMessage="Chọn size." Display="Dynamic" CssClass="mt-1 block text-sm text-red-700" SetFocusOnError="true" />
                     </div>

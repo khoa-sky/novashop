@@ -74,6 +74,7 @@ namespace NovaShop.Services
                     existing.Quantity = newQty;
                     existing.MaxStock = variant.StockQuantity;
                     existing.UnitPrice = variant.Product.EffectivePrice;
+                    existing.Thumbnail = variant.Product.Thumbnail;
                 }
                 else
                 {
@@ -91,7 +92,11 @@ namespace NovaShop.Services
                     });
                 }
 
-                HttpContext.Current.Session[SessionCartKey] = cart;
+                if (HttpContext.Current != null && HttpContext.Current.Session != null)
+                {
+                    HttpContext.Current.Session[SessionCartKey] = cart;
+                }
+
                 message = "Đã thêm sản phẩm vào giỏ hàng.";
                 return true;
             }
@@ -99,27 +104,85 @@ namespace NovaShop.Services
 
         public static void UpdateQuantity(int variantId, int newQuantity)
         {
+            string ignored;
+            TryUpdateQuantity(variantId, newQuantity, out ignored);
+        }
+
+        public static bool TryUpdateQuantity(int variantId, int newQuantity, out string message)
+        {
+            message = string.Empty;
             var cart = GetCart();
             var item = cart.FirstOrDefault(c => c.VariantID == variantId);
-            if (item == null) return;
+            if (item == null)
+            {
+                message = "Không tìm thấy sản phẩm trong giỏ hàng.";
+                return false;
+            }
 
             if (newQuantity <= 0)
             {
                 cart.Remove(item);
-            }
-            else
-            {
-                item.Quantity = Math.Min(newQuantity, item.MaxStock > 0 ? item.MaxStock : newQuantity);
+                SaveCart(cart);
+                message = "Đã xóa sản phẩm khỏi giỏ hàng.";
+                return true;
             }
 
-            HttpContext.Current.Session[SessionCartKey] = cart;
+            int liveMaxStock = item.MaxStock;
+            try
+            {
+                using (var db = new ShopDbContext())
+                {
+                    var variant = db.ProductVariants
+                                    .Include(v => v.Product)
+                                    .FirstOrDefault(v => v.VariantID == variantId);
+                    if (variant == null || variant.Product == null || !variant.Product.IsActive)
+                    {
+                        cart.Remove(item);
+                        SaveCart(cart);
+                        message = "Sản phẩm này hiện đã ngừng kinh doanh nên đã được xóa khỏi giỏ hàng.";
+                        return false;
+                    }
+
+                    liveMaxStock = variant.StockQuantity;
+                    item.MaxStock = liveMaxStock;
+                    item.UnitPrice = variant.Product.EffectivePrice;
+                    item.Thumbnail = variant.Product.Thumbnail;
+                }
+            }
+            catch
+            {
+                // Giữ MaxStock hiện có nếu không truy cập được DB
+            }
+
+            if (liveMaxStock <= 0)
+            {
+                cart.Remove(item);
+                SaveCart(cart);
+                message = string.Format("“{0}” ({1} - Size {2}) hiện đã hết hàng nên đã được xóa khỏi giỏ.",
+                    item.ProductName, item.ColorName, item.SizeName);
+                return false;
+            }
+
+            if (newQuantity > liveMaxStock)
+            {
+                item.Quantity = liveMaxStock;
+                SaveCart(cart);
+                message = string.Format("“{0}” ({1} - Size {2}) chỉ còn tối đa {3} sản phẩm trong kho. Số lượng đã được điều chỉnh về {3}.",
+                    item.ProductName, item.ColorName, item.SizeName, liveMaxStock);
+                return false;
+            }
+
+            item.Quantity = newQuantity;
+            SaveCart(cart);
+            message = "Đã cập nhật số lượng sản phẩm.";
+            return true;
         }
 
         public static void RemoveItem(int variantId)
         {
             var cart = GetCart();
             cart.RemoveAll(c => c.VariantID == variantId);
-            HttpContext.Current.Session[SessionCartKey] = cart;
+            SaveCart(cart);
         }
 
         public static void ClearCart()
@@ -127,6 +190,14 @@ namespace NovaShop.Services
             if (HttpContext.Current != null && HttpContext.Current.Session != null)
             {
                 HttpContext.Current.Session.Remove(SessionCartKey);
+            }
+        }
+
+        private static void SaveCart(List<CartItem> cart)
+        {
+            if (HttpContext.Current != null && HttpContext.Current.Session != null)
+            {
+                HttpContext.Current.Session[SessionCartKey] = cart;
             }
         }
     }

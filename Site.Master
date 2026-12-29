@@ -7,7 +7,7 @@
     <title><%: Page.Title %> - NOVA.VN</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -21,57 +21,113 @@
             }
         };
     </script>
-    <link rel="stylesheet" href="<%: ResolveUrl("~/Assets/css/custom.css") %>" />
+    <link rel="stylesheet" href="<%: ResolveAssetUrl("~/Assets/css/custom.css") %>" />
     <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
 </head>
 <body class="min-h-screen flex flex-col bg-white text-neutral-900">
     <form id="form1" runat="server" class="min-h-screen flex flex-col">
         <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:bg-neutral-900 focus:px-4 focus:py-2 focus:text-xs focus:uppercase focus:tracking-widest focus:text-white">Bỏ qua tới nội dung chính</a>
 
-        <!-- HEADER STICKY (PHỤ TRÁCH: TEAM LEAD) -->
-        <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-neutral-200">
+        <!-- HEADER STICKY + MEGA MENU (PHỤ TRÁCH: TEAM LEAD) -->
+        <header id="novaSiteHeader" class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-neutral-200">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="h-16 flex items-center justify-between gap-4">
-                    <a href="<%: ResolveUrl("~/Default.aspx") %>" class="font-serif font-bold text-xl tracking-[0.25em] text-neutral-900">NOVA<span class="text-neutral-400">.</span>VN</a>
+                <div class="h-16 flex items-center justify-between gap-3 sm:gap-4">
+                    <a href="<%: ResolveUrl("~/Default.aspx") %>" class="font-serif font-bold text-xl tracking-[0.25em] text-neutral-900 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2">
+                        NOVA<span class="text-neutral-400">.</span>VN
+                    </a>
 
-                    <div class="flex items-center gap-4 sm:gap-6 text-[11px] uppercase tracking-widest font-medium">
+                    <!-- TÌM KIẾM NHANH (DESKTOP) -->
+                    <div class="hidden md:flex items-center flex-1 max-w-xs lg:max-w-sm mx-4 border-b border-neutral-300 focus-within:border-neutral-900 transition-colors">
+                        <input type="search" id="novaHeaderSearch"
+                            placeholder="Tìm áo thun, sơ mi, jeans…"
+                            aria-label="Tìm kiếm sản phẩm"
+                            autocomplete="off"
+                            class="w-full bg-transparent py-1.5 pr-2 text-xs text-neutral-900 placeholder:text-neutral-400 focus:outline-none" />
+                        <button type="button" id="novaHeaderSearchBtn"
+                            aria-label="Tìm kiếm"
+                            class="p-1.5 text-neutral-500 hover:text-neutral-900 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35m1.85-5.15a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-3 sm:gap-5 text-[11px] uppercase tracking-widest font-medium">
+                        <!-- NÚT MỞ TÌM KIẾM (MOBILE) -->
+                        <button type="button" id="novaMobileSearchToggle"
+                            aria-label="Mở ô tìm kiếm" aria-expanded="false" aria-controls="novaMobileSearchPanel"
+                            class="md:hidden p-1.5 text-neutral-700 hover:text-neutral-900 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35m1.85-5.15a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" />
+                            </svg>
+                        </button>
+
                         <asp:PlaceHolder ID="phGuest" runat="server">
-                            <a href="<%: ResolveUrl("~/Login.aspx") %>" class="nav-link-nova text-neutral-600 hover:text-neutral-900 transition">Đăng nhập</a>
-                            <a href="<%: ResolveUrl("~/Register.aspx") %>" class="hidden sm:inline nav-link-nova text-neutral-600 hover:text-neutral-900 transition">Đăng ký</a>
+                            <a href="<%: ResolveUrl("~/Login.aspx") %>" class="nav-link-nova text-neutral-600 hover:text-neutral-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2">Đăng nhập</a>
+                            <a href="<%: ResolveUrl("~/Register.aspx") %>" class="hidden sm:inline nav-link-nova text-neutral-600 hover:text-neutral-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2">Đăng ký</a>
                         </asp:PlaceHolder>
 
                         <asp:PlaceHolder ID="phUser" runat="server" Visible="false">
-                            <span class="hidden md:inline normal-case tracking-normal text-neutral-500">Xin chào, <asp:Literal ID="litUserName" runat="server" /></span>
-                            <a href="<%: ResolveUrl("~/MyOrders.aspx") %>" class="nav-link-nova text-neutral-600 hover:text-neutral-900 transition">Đơn hàng</a>
-                            <asp:HyperLink ID="lnkAdmin" runat="server" NavigateUrl="~/Admin/Default.aspx" Visible="false" CssClass="nav-link-nova text-red-600 hover:text-red-700 transition">Quản trị</asp:HyperLink>
-                            <asp:LinkButton ID="btnLogout" runat="server" OnClick="btnLogout_Click" CausesValidation="false" CssClass="cursor-pointer text-neutral-600 hover:text-neutral-900 transition">Đăng xuất</asp:LinkButton>
+                            <a href="<%: ResolveUrl("~/MyOrders.aspx?tab=profile") %>" class="hidden lg:inline normal-case tracking-normal text-neutral-500 hover:text-neutral-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2" title="Mở hồ sơ tài khoản">Xin chào, <strong class="font-medium text-neutral-800 underline-offset-4 hover:underline"><asp:Literal ID="litUserName" runat="server" /></strong></a>
+                            <a href="<%: ResolveUrl("~/MyOrders.aspx?tab=profile") %>" class="lg:hidden nav-link-nova text-neutral-600 hover:text-neutral-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2">Hồ sơ</a>
+                            <a href="<%: ResolveUrl("~/MyOrders.aspx") %>" class="nav-link-nova text-neutral-600 hover:text-neutral-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2">Đơn hàng</a>
+                            <asp:HyperLink ID="lnkAdmin" runat="server" NavigateUrl="~/Admin/Default.aspx" Visible="false" CssClass="nav-link-nova text-red-600 hover:text-red-700 font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2">Quản trị</asp:HyperLink>
+                            <asp:LinkButton ID="btnLogout" runat="server" OnClick="btnLogout_Click" CausesValidation="false" CssClass="cursor-pointer text-neutral-600 hover:text-neutral-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2">Đăng xuất</asp:LinkButton>
                         </asp:PlaceHolder>
 
-                        <a href="<%: ResolveUrl("~/Cart.aspx") %>" class="inline-flex items-center gap-2 text-neutral-900 hover:text-neutral-600 transition" aria-label="Giỏ hàng của bạn">
+                        <a href="<%: ResolveUrl("~/Cart.aspx") %>" class="inline-flex items-center gap-1.5 sm:gap-2 text-neutral-900 hover:text-neutral-600 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2" aria-label="Giỏ hàng của bạn">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12A1.125 1.125 0 0 1 19.75 21H4.25a1.125 1.125 0 0 1-1.119-1.243l1.264-12A1.125 1.125 0 0 1 5.513 6.75h12.974c.6 0 1.098.474 1.169 1.07Z" />
                             </svg>
                             <span class="hidden sm:inline">Giỏ hàng</span>
-                            <span class="inline-flex min-w-[20px] items-center justify-center rounded-full bg-neutral-900 px-1.5 h-5 text-[10px] tracking-normal text-white"><asp:Literal ID="litCartCount" runat="server" /></span>
+                            <span id="novaHeaderCartCount" class="inline-flex min-w-[20px] items-center justify-center rounded-full bg-neutral-900 px-1.5 h-5 text-[10px] tracking-normal text-white tabular-nums"><asp:Literal ID="litCartCount" runat="server" /></span>
                         </a>
+                    </div>
+                </div>
+
+                <!-- KHUNG TÌM KIẾM NHANH (MOBILE) -->
+                <div id="novaMobileSearchPanel" class="md:hidden hidden pb-3">
+                    <div class="flex items-center border border-neutral-300 bg-white focus-within:border-neutral-900 transition-colors">
+                        <input type="search" id="novaMobileHeaderSearch"
+                            placeholder="Tìm kiếm sản phẩm NOVA.VN…"
+                            aria-label="Tìm kiếm sản phẩm trên di động"
+                            autocomplete="off"
+                            class="w-full px-3 py-2 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none" />
+                        <button type="button" id="novaMobileHeaderSearchBtn"
+                            aria-label="Thực hiện tìm kiếm"
+                            class="px-3.5 py-2 text-xs font-semibold uppercase tracking-wider bg-neutral-900 text-white hover:bg-neutral-800 cursor-pointer transition-colors">
+                            Tìm
+                        </button>
                     </div>
                 </div>
             </div>
 
-            <!-- MENU DANH MỤC ĐỘNG -->
-            <nav class="border-t border-neutral-100" aria-label="Danh mục sản phẩm">
+            <!-- MENU DANH MỤC ĐỘNG + KÍCH HOẠT MEGA MENU -->
+            <nav id="novaMainNav" class="border-t border-neutral-100" aria-label="Danh mục sản phẩm">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="flex h-11 items-center gap-6 overflow-x-auto whitespace-nowrap text-[11px] uppercase tracking-widest font-medium">
-                        <a href="<%: ResolveUrl("~/Products.aspx") %>" class="nav-link-nova text-neutral-600 hover:text-neutral-900 transition">Tất cả</a>
+                    <div class="flex h-11 items-center gap-5 lg:gap-7 overflow-x-auto whitespace-nowrap text-[11px] uppercase tracking-widest font-medium">
+                        <asp:HyperLink ID="lnkAllProducts" runat="server" NavigateUrl="~/Products.aspx" CssClass="nav-link-nova inline-flex items-center h-full text-neutral-600 hover:text-neutral-900 transition-colors">Tất cả</asp:HyperLink>
                         <asp:Repeater ID="rptCategories" runat="server" OnItemDataBound="rptCategories_ItemDataBound">
                             <ItemTemplate>
-                                <asp:HyperLink ID="lnkCategory" runat="server" CssClass="nav-link-nova text-neutral-600 hover:text-neutral-900 transition"></asp:HyperLink>
+                                <asp:HyperLink ID="lnkCategory" runat="server" CssClass="nova-mega-trigger inline-flex items-center gap-1 h-full text-neutral-600 hover:text-red-600 transition-colors"></asp:HyperLink>
                             </ItemTemplate>
                         </asp:Repeater>
-                        <a href="<%: ResolveUrl("~/Products.aspx?sale=1") %>" class="text-red-600 hover:text-red-700 transition">Sale</a>
+                        <asp:HyperLink ID="lnkSaleNav" runat="server" NavigateUrl="~/Products.aspx?sale=1" data-mega-key="sale" aria-haspopup="true" aria-expanded="false" CssClass="nova-mega-trigger inline-flex items-center gap-1 h-full text-red-600 hover:text-red-700 transition-colors">
+                            <span>Sale</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="nova-mega-chevron hidden lg:inline-block w-3 h-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                            </svg>
+                        </asp:HyperLink>
                     </div>
                 </div>
             </nav>
+
+            <!-- BẢNG MEGA MENU TOÀN CHIỀU NGANG (DESKTOP LG+) -->
+            <div id="novaMegaMenuHost" class="nova-mega-host hidden lg:block absolute left-0 right-0 top-full z-40 bg-white border-t border-neutral-100 border-b border-neutral-200 shadow-[0_18px_40px_-15px_rgba(0,0,0,0.12)]" aria-hidden="true">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                    <asp:Literal ID="litMegaMenus" runat="server" EnableViewState="false" />
+                </div>
+            </div>
         </header>
 
         <!-- MAIN CONTENT -->
@@ -84,22 +140,23 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-3 gap-10 text-sm">
                 <div>
                     <p class="font-serif text-xl tracking-[0.25em] text-white">NOVA<span class="text-neutral-500">.</span>VN</p>
-                    <p class="mt-3 max-w-xs leading-relaxed text-neutral-500">Thời trang tối giản, đường cắt hiện đại. Chọn lọc cho những ai yêu sự tinh tế trong từng chi tiết.</p>
+                    <p class="mt-3 max-w-xs leading-relaxed text-neutral-400">Thời trang tối giản, đường cắt hiện đại. Chọn lọc cho những ai yêu sự tinh tế trong từng chi tiết.</p>
                 </div>
                 <div>
                     <p class="text-[11px] uppercase tracking-widest text-neutral-500 mb-3">Mua sắm</p>
                     <ul class="space-y-2">
-                        <li><a href="<%: ResolveUrl("~/Products.aspx") %>" class="hover:text-white transition">Tất cả sản phẩm</a></li>
-                        <li><a href="<%: ResolveUrl("~/Products.aspx?sale=1") %>" class="hover:text-white transition">Ưu đãi đang diễn ra</a></li>
-                        <li><a href="<%: ResolveUrl("~/Cart.aspx") %>" class="hover:text-white transition">Giỏ hàng</a></li>
+                        <li><a href="<%: ResolveUrl("~/Products.aspx") %>" class="hover:text-white transition-colors">Tất cả sản phẩm</a></li>
+                        <li><a href="<%: ResolveUrl("~/Products.aspx?sale=1") %>" class="hover:text-white transition-colors">Ưu đãi đang diễn ra</a></li>
+                        <li><a href="<%: ResolveUrl("~/Cart.aspx") %>" class="hover:text-white transition-colors">Giỏ hàng</a></li>
                     </ul>
                 </div>
                 <div>
                     <p class="text-[11px] uppercase tracking-widest text-neutral-500 mb-3">Tài khoản</p>
                     <ul class="space-y-2">
-                        <li><a href="<%: ResolveUrl("~/Login.aspx") %>" class="hover:text-white transition">Đăng nhập</a></li>
-                        <li><a href="<%: ResolveUrl("~/Register.aspx") %>" class="hover:text-white transition">Đăng ký</a></li>
-                        <li><a href="<%: ResolveUrl("~/MyOrders.aspx") %>" class="hover:text-white transition">Đơn hàng của tôi</a></li>
+                        <li><a href="<%: ResolveUrl("~/Login.aspx") %>" class="hover:text-white transition-colors">Đăng nhập</a></li>
+                        <li><a href="<%: ResolveUrl("~/Register.aspx") %>" class="hover:text-white transition-colors">Đăng ký</a></li>
+                        <li><a href="<%: ResolveUrl("~/MyOrders.aspx?tab=profile") %>" class="hover:text-white transition-colors">Hồ sơ cá nhân</a></li>
+                        <li><a href="<%: ResolveUrl("~/MyOrders.aspx") %>" class="hover:text-white transition-colors">Đơn hàng của tôi</a></li>
                     </ul>
                 </div>
             </div>
@@ -111,7 +168,194 @@
             </div>
         </footer>
 
-        <script src="<%: ResolveUrl("~/Assets/js/main.js") %>"></script>
+        <script>
+            (function () {
+                "use strict";
+                var productsBaseUrl = '<%: ResolveUrl("~/Products.aspx") %>';
+
+                function navigateSearch(inputEl) {
+                    if (!inputEl) return;
+                    var q = (inputEl.value || "").trim();
+                    window.location.href = q ? (productsBaseUrl + "?kw=" + encodeURIComponent(q)) : productsBaseUrl;
+                }
+
+                function bindSearchPair(inputId, btnId) {
+                    var inputEl = document.getElementById(inputId);
+                    var btnEl = document.getElementById(btnId);
+                    if (!inputEl) return;
+                    inputEl.addEventListener("keydown", function (e) {
+                        if (e.key === "Enter") {
+                            e.preventDefault();
+                            navigateSearch(inputEl);
+                        }
+                    });
+                    if (btnEl) {
+                        btnEl.addEventListener("click", function () {
+                            navigateSearch(inputEl);
+                        });
+                    }
+                }
+
+                bindSearchPair("novaHeaderSearch", "novaHeaderSearchBtn");
+                bindSearchPair("novaMobileHeaderSearch", "novaMobileHeaderSearchBtn");
+
+                var toggleBtn = document.getElementById("novaMobileSearchToggle");
+                var mobilePanel = document.getElementById("novaMobileSearchPanel");
+                var mobileInput = document.getElementById("novaMobileHeaderSearch");
+                if (toggleBtn && mobilePanel) {
+                    toggleBtn.addEventListener("click", function () {
+                        var willOpen = mobilePanel.classList.contains("hidden");
+                        mobilePanel.classList.toggle("hidden", !willOpen);
+                        toggleBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+                        if (willOpen && mobileInput) {
+                            mobileInput.focus();
+                        }
+                    });
+                }
+
+                // MEGA MENU DESKTOP (HOVER-INTENT ~130MS + KEYBOARD FOCUS + ESC)
+                var headerEl = document.getElementById("novaSiteHeader");
+                var hostEl = document.getElementById("novaMegaMenuHost");
+                var mainNavEl = document.getElementById("novaMainNav");
+                if (headerEl && hostEl && mainNavEl) {
+                    var triggers = mainNavEl.querySelectorAll("[data-mega-key]");
+                    var panels = hostEl.querySelectorAll("[data-mega-panel]");
+                    var allLink = document.getElementById('<%= lnkAllProducts.ClientID %>');
+                    var desktopMedia = window.matchMedia ? window.matchMedia("(min-width: 1024px)") : null;
+                    var closeTimer = null;
+                    var activeKey = null;
+
+                    function isDesktop() {
+                        return desktopMedia ? desktopMedia.matches : window.innerWidth >= 1024;
+                    }
+
+                    function cancelClose() {
+                        if (closeTimer) {
+                            clearTimeout(closeTimer);
+                            closeTimer = null;
+                        }
+                    }
+
+                    function closeMegaMenu() {
+                        cancelClose();
+                        activeKey = null;
+                        hostEl.classList.remove("is-open");
+                        hostEl.setAttribute("aria-hidden", "true");
+                        for (var i = 0; i < triggers.length; i++) {
+                            triggers[i].classList.remove("is-open");
+                            triggers[i].setAttribute("aria-expanded", "false");
+                        }
+                        for (var j = 0; j < panels.length; j++) {
+                            panels[j].classList.add("hidden");
+                        }
+                    }
+
+                    function scheduleClose() {
+                        cancelClose();
+                        closeTimer = setTimeout(closeMegaMenu, 130);
+                    }
+
+                    function openMegaMenu(key) {
+                        if (!isDesktop() || !key) return;
+                        cancelClose();
+                        if (activeKey === key && hostEl.classList.contains("is-open")) return;
+
+                        var foundPanel = false;
+                        for (var j = 0; j < panels.length; j++) {
+                            var match = panels[j].getAttribute("data-mega-panel") === key;
+                            panels[j].classList.toggle("hidden", !match);
+                            if (match) foundPanel = true;
+                        }
+                        if (!foundPanel) {
+                            closeMegaMenu();
+                            return;
+                        }
+
+                        activeKey = key;
+                        hostEl.classList.add("is-open");
+                        hostEl.setAttribute("aria-hidden", "false");
+                        for (var i = 0; i < triggers.length; i++) {
+                            var isCurrent = triggers[i].getAttribute("data-mega-key") === key;
+                            triggers[i].classList.toggle("is-open", isCurrent);
+                            triggers[i].setAttribute("aria-expanded", isCurrent ? "true" : "false");
+                        }
+                    }
+
+                    for (var t = 0; t < triggers.length; t++) {
+                        (function (trigger) {
+                            var key = trigger.getAttribute("data-mega-key");
+                            trigger.addEventListener("mouseenter", function () {
+                                openMegaMenu(key);
+                            });
+                            trigger.addEventListener("focus", function () {
+                                openMegaMenu(key);
+                            });
+                            trigger.addEventListener("mouseleave", function () {
+                                scheduleClose();
+                            });
+                        })(triggers[t]);
+                    }
+
+                    if (allLink) {
+                        allLink.addEventListener("mouseenter", function () {
+                            closeMegaMenu();
+                        });
+                        allLink.addEventListener("focus", function () {
+                            closeMegaMenu();
+                        });
+                    }
+
+                    hostEl.addEventListener("mouseenter", function () {
+                        cancelClose();
+                    });
+                    hostEl.addEventListener("mouseleave", function () {
+                        scheduleClose();
+                    });
+
+                    headerEl.addEventListener("mouseleave", function () {
+                        scheduleClose();
+                    });
+
+                    headerEl.addEventListener("focusout", function (e) {
+                        if (!e.relatedTarget || !headerEl.contains(e.relatedTarget)) {
+                            scheduleClose();
+                        }
+                    });
+
+                    document.addEventListener("keydown", function (e) {
+                        if (e.key === "Escape" && activeKey) {
+                            var activeTrigger = mainNavEl.querySelector('[data-mega-key="' + activeKey + '"]');
+                            closeMegaMenu();
+                            if (activeTrigger && document.activeElement && headerEl.contains(document.activeElement)) {
+                                activeTrigger.focus();
+                            }
+                        }
+                    });
+
+                    document.addEventListener("click", function (e) {
+                        if (activeKey && !headerEl.contains(e.target)) {
+                            closeMegaMenu();
+                        }
+                    });
+
+                    window.addEventListener("resize", function () {
+                        if (!isDesktop() && activeKey) {
+                            closeMegaMenu();
+                        }
+                    });
+                }
+            })();
+        </script>
+        <!-- TRỢ LÝ AI TƯ VẤN MUA SẮM NOVA.VN (Đổi tên shop hoặc gắn ảnh logo chỉ cần sửa các thuộc tính data-* bên dưới) -->
+        <div id="novaAiChatRoot"
+            data-api-url="<%: ResolveUrl("~/Default.aspx?nova_chat_api=1") %>"
+            data-brand-short="NOVA"
+            data-brand-name="NOVA.VN"
+            data-brand-subtitle="Stylist thời trang nam AI"
+            data-logo-url="">
+        </div>
+
+        <script src="<%: ResolveAssetUrl("~/Assets/js/main.js") %>"></script>
     </form>
 </body>
 </html>

@@ -14,7 +14,7 @@
                     <p class="text-sm text-neutral-600">Tổng số: <span class="font-semibold tabular-nums text-neutral-950"><asp:Literal ID="litCategoryCount" runat="server" /></span>. Danh mục đang chứa sản phẩm hoặc danh mục con không thể xóa.</p>
                 </div>
                 <div class="overflow-x-auto">
-                    <table class="w-full text-left text-sm">
+                    <table class="records w-full text-left text-sm">
                         <caption class="sr-only">Danh sách danh mục sản phẩm</caption>
                         <thead class="bg-neutral-50 text-xs uppercase tracking-wider text-neutral-500">
                             <tr>
@@ -30,23 +30,23 @@
                             <asp:Repeater ID="rptCategories" runat="server" OnItemCommand="rptCategories_ItemCommand">
                                 <ItemTemplate>
                                     <tr class="border-t border-neutral-200 align-top">
-                                        <td class="px-5 py-3 text-right tabular-nums"><%# Eval("DisplayOrder") %></td>
-                                        <td class="px-5 py-3">
+                                        <td data-label="Thứ tự" class="px-5 py-3 text-right tabular-nums"><%# Eval("DisplayOrder") %></td>
+                                        <td data-label="Tên danh mục" class="px-5 py-3">
                                             <p class="font-medium break-words"><%# Encode(Eval("CategoryName")) %></p>
                                             <p class="text-xs text-neutral-500 tabular-nums">ID #<%# Eval("CategoryID") %></p>
                                         </td>
-                                        <td class="px-5 py-3 break-all text-neutral-600"><%# Encode(Eval("Slug")) %></td>
-                                        <td class="px-5 py-3 text-right tabular-nums">
+                                        <td data-label="Slug" class="px-5 py-3 break-all text-neutral-600"><%# Encode(Eval("Slug")) %></td>
+                                        <td data-label="Sản phẩm" class="px-5 py-3 text-right tabular-nums">
                                             <a href="<%# ResolveUrl("~/Admin/Products.aspx?categoryId=" + Convert.ToString(Eval("CategoryID"))) %>" class="font-medium text-neutral-900 underline-offset-2 hover:underline">
                                                 <%# Eval("ProductCount") %>
                                             </a>
                                         </td>
-                                        <td class="px-5 py-3">
+                                        <td data-label="Trạng thái" class="px-5 py-3">
                                             <span class="<%# (bool)Eval("IsActive") ? "inline-flex border border-green-300 bg-green-50 px-2 py-1 text-xs font-semibold text-green-800" : "inline-flex border border-neutral-300 bg-neutral-100 px-2 py-1 text-xs font-semibold text-neutral-600" %>">
                                                 <%# (bool)Eval("IsActive") ? "Đang hiện" : "Đang ẩn" %>
                                             </span>
                                         </td>
-                                        <td class="px-5 py-3">
+                                        <td data-label="Thao tác" class="px-5 py-3">
                                             <div class="flex flex-wrap justify-end gap-2">
                                                 <asp:Button ID="btnEditCategory" runat="server" Text="Sửa" CommandName="Edit" CommandArgument='<%# Eval("CategoryID") %>' CausesValidation="false" CssClass="cursor-pointer border border-neutral-900 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-neutral-950 transition hover:bg-neutral-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2" />
                                                 <asp:Button ID="btnToggleCategoryActive" runat="server" Text='<%# (bool)Eval("IsActive") ? "Ẩn" : "Hiện" %>' CommandName="ToggleActive" CommandArgument='<%# Eval("CategoryID") %>' CausesValidation="false" CssClass="cursor-pointer border border-neutral-300 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-neutral-700 transition hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2" />

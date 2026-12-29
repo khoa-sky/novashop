@@ -9,8 +9,16 @@ namespace NovaShop
     {
         protected void Application_Start(object sender, EventArgs e)
         {
-            // Tự động khởi tạo CSDL và nạp dữ liệu mẫu (20+ sản phẩm thời trang NOVA) nếu DB chưa tồn tại
+            // Tự động khởi tạo CSDL và nạp đủ 58+ sản phẩm thời trang NOVA.VN (giữ nguyên dữ liệu hiện có)
             Database.SetInitializer(new ShopDbInitializer());
+            try
+            {
+                ShopDbInitializer.EnsureExpandedCatalog();
+            }
+            catch
+            {
+                // Bỏ qua an toàn nếu SQL LocalDB chưa sẵn sàng tại thời điểm khởi động
+            }
         }
     }
 }
